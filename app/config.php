@@ -1,0 +1,116 @@
+<?php
+/**
+ * TUHIN.DEV — Personal Portfolio Configuration
+ * Edit this file to update your details. Empty strings ("") are automatically hidden.
+ */
+
+$profile = [
+    'name'            => 'Md. Mahathe Hasan Tuhin',
+    'logo'            => 'TUHIN.DEV',
+    'title'           => 'Frontend Web Developer',
+    'location'        => 'Dhaka, Bangladesh',
+    'phone'           => '01570201997',
+    'phone_intl'      => '+8801570201997',
+    'linkedin'        => 'https://www.linkedin.com/in/mahathe-hasan/',
+    'linkedin_label'  => 'linkedin.com/in/mahathe-hasan',
+    'email'           => 'mrmehedi112024@gmail.com',
+    'github'          => 'https://github.com/mrmehedi11',
+    'github_username' => 'mrmehedi11',
+
+    // =========================================================================
+    // [PHOTO ADD] Put your photo inside "assets/img/" (e.g., profile.jpg)
+    // and write 'assets/img/profile.jpg' inside the quotes below:
+    // =========================================================================
+    'photo_url'       => 'assets/img/Md. Mahathe Hasan Tuhin.png',
+
+    'cv_url'          => '', // e.g. 'assets/cv.pdf' (empty = opens pages/cv.php)
+    'typing_lines'    => [
+        'Building Modern Websites',
+        'Responsive Web Experiences',
+        'Creative Frontend Solutions',
+    ],
+    'intro'           => "I'm a passionate Frontend Web Developer from Bangladesh who loves building modern, responsive, and user-friendly websites. I enjoy transforming creative ideas into functional digital experiences using modern web technologies.",
+];
+
+$experience = [
+    [
+        'role'        => 'Junior Developer Intern',
+        'company'     => 'NextSphere Technologies',
+        'period'      => 'Former Intern',
+        'location'    => '',
+        'description' => 'Worked as a Junior Developer Intern at NextSphere Technologies, gaining hands-on experience in modern frontend development workflows, responsive UI building, and collaborative problem-solving.',
+        'highlights'  => [],
+    ],
+];
+
+$education = [
+    [
+        'title'       => 'Diploma in Engineering',
+        'detail'      => 'Computer Science and Technology (CST)',
+        'institution' => 'Dhaka Polytechnic Institute',
+    ],
+    [
+        'title'       => 'Higher Secondary Certificate (HSC)',
+        'detail'      => 'Completed',
+        'institution' => '',
+    ],
+];
+
+$certifications = [
+    [
+        'title'  => 'Web Design and Development for Freelancing',
+        'level'  => 'Level 3',
+        'status' => 'Completed',
+    ],
+    [
+        'title'  => 'Android Mobile Application Development',
+        'level'  => 'Level 4',
+        'status' => 'Completed',
+    ],
+];
+
+function devicon($n) {
+    return "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/$n/$n-original.svg";
+}
+
+$primary_skills = [
+    ['name' => 'HTML5',                 'icon' => devicon('html5'),      'note' => 'Semantic, accessible markup'],
+    ['name' => 'CSS3',                  'icon' => devicon('css3'),       'note' => 'Layouts, Flexbox, Grid, animation'],
+    ['name' => 'JavaScript',            'icon' => devicon('javascript'), 'note' => 'DOM, events, interactivity'],
+    ['name' => 'Bootstrap',             'icon' => devicon('bootstrap'),  'note' => 'Rapid, consistent UI builds'],
+    ['name' => 'Responsive Web Design', 'icon' => '',                    'note' => 'Mobile-first, every screen size'],
+    ['name' => 'Frontend Development',  'icon' => '',                    'note' => 'From design to working website'],
+];
+
+$additional_skills = [
+    ['name' => 'Android App Development', 'icon' => devicon('android')],
+    ['name' => 'Java',                    'icon' => devicon('java')],
+    ['name' => 'Kotlin',                  'icon' => devicon('kotlin')],
+];
+
+$services = [
+    ['Responsive Website Design',      'Layouts that look and work great on phones, tablets and desktops.'],
+    ['Frontend Web Development',       'Turning designs into clean, fast HTML, CSS and JavaScript.'],
+    ['Landing Page Development',       'Focused single pages that present a product or idea clearly.'],
+    ['Website Redesign',               'Refreshing outdated sites with a modern look and better usability.'],
+    ['Bootstrap Website Development',  'Reliable, consistent websites built on the Bootstrap framework.'],
+    ['Modern UI Implementation',       'Polished interfaces with thoughtful spacing, type and motion.'],
+];
+
+$nav_items = [
+    'home'       => 'Home',
+    'about'      => 'About',
+    'skills'     => 'Skills',
+    'experience' => 'Experience',
+    'projects'   => 'Projects',
+    'education'  => 'Education',
+    'contact'    => 'Contact',
+];
+
+/* Contact form settings */
+$contact_settings = [
+    'notify_email'   => 'mrmehedi112024@gmail.com', // new messages are emailed here ('' = off)
+    'from_email'     => '',                         // e.g. 'no-reply@yourdomain.com' (recommended)
+    'inbox_password' => '',                         // set a password to turn on pages/inbox.php
+    'cooldown'       => 60,                         // seconds between messages from one visitor
+];

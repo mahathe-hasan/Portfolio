@@ -1,0 +1,2 @@
+Apnar profile photo ei folder-e (assets/img/) rakhun, jemon: profile.jpg
+Tarpor includes/config.php file-e 'photo_url' => 'assets/img/profile.jpg' set korun.
