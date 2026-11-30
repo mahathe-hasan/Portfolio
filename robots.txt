@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /inbox.php
+Disallow: /app/
 Disallow: /data/
+
+# Sitemap: https://md-mahathe-hasan-tuhin.infinityfreeapp.com/sitemap.xml

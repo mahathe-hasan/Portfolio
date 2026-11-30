@@ -203,38 +203,156 @@ require __DIR__ . '/app/partials/navbar.php';
     <div class="container">
       <?php
       $proj_heading = "Things I've <em class=\"serif-italic text-gradient\">built</em>";
-      heading('04', 'Projects', $proj_heading, 'Loaded live from my GitHub — every project, always up to date.');
+      heading('04', 'Projects', $proj_heading, 'Selected projects and live websites I have built.');
+
+      $all_projects = array_values($projects ?? []);
+
+      // Top 3 featured projects (selected by featured => true and ordered by featured_order)
+      $featured_candidates = array_values(array_filter($all_projects, function ($p) {
+          return !empty($p['featured']);
+      }));
+      if (empty($featured_candidates)) {
+          $featured_candidates = $all_projects;
+      }
+      usort($featured_candidates, function ($a, $b) {
+          $oa = isset($a['featured_order']) ? (int) $a['featured_order'] : 999;
+          $ob = isset($b['featured_order']) ? (int) $b['featured_order'] : 999;
+          return $oa <=> $ob;
+      });
+      $featured_projects = array_slice($featured_candidates, 0, 3);
+
+      $tech_list = [];
+      $has_live  = false;
+      foreach ($all_projects as $p) {
+          $href = trim((string) ($p['url'] ?? ''));
+          if (!empty($p['live']) && $href !== '') {
+              $has_live = true;
+          }
+          foreach (($p['tech'] ?? []) as $t) {
+              $t = trim((string) $t);
+              if ($t !== '' && !in_array($t, $tech_list, true)) {
+                  $tech_list[] = $t;
+              }
+          }
+      }
+      sort($tech_list);
       ?>
 
-      <div id="featured" class="grid3">
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-      </div>
-
-      <div class="tools" id="project-tools" hidden>
-        <label class="search glass">
-          <?= icon('search') ?>
-          <span class="sr-only">Search projects</span>
-          <input type="search" id="project-search" placeholder="Search projects…">
-        </label>
-        <div class="filters" id="project-filters" role="group" aria-label="Filter projects"></div>
-      </div>
-
-      <div id="all-projects" class="grid3"></div>
-
-      <div id="projects-error" class="card glass center" hidden>
-        <p class="h3">Couldn't load projects from GitHub right now.</p>
-        <p class="muted small">You can still browse everything on my GitHub profile.</p>
-        <div class="btn-row center-row">
-          <a class="btn btn-hero" href="<?= e($profile['github']) ?>" target="_blank" rel="noopener"><?= icon('github') ?> View GitHub profile</a>
-          <button type="button" class="btn btn-glass" id="projects-retry"><?= icon('refresh') ?> Try again</button>
+      <?php if (!empty($featured_projects)): ?>
+        <div id="featured" class="grid3">
+          <?php foreach ($featured_projects as $p):
+            $href    = trim((string) ($p['url'] ?? ''));
+            $img     = trim((string) ($p['image'] ?? ''));
+            $is_live = !empty($p['live']) && $href !== '';
+          ?>
+            <article class="pcard glass gradient-border reveal">
+              <?php if ($img !== ''): ?>
+                <?php if ($href !== ''): ?>
+                  <a class="thumb" href="<?= e($href) ?>" target="_blank" rel="noopener" tabindex="-1">
+                    <img src="<?= e(app_url($img)) ?>" alt="<?= e($p['title']) ?>" loading="lazy">
+                    <span class="tag"><?= $is_live ? 'Featured · Live' : 'Featured' ?></span>
+                  </a>
+                <?php else: ?>
+                  <div class="thumb">
+                    <img src="<?= e(app_url($img)) ?>" alt="<?= e($p['title']) ?>" loading="lazy">
+                    <span class="tag">Featured</span>
+                  </div>
+                <?php endif; ?>
+              <?php endif; ?>
+              <div class="pbody">
+                <h3>
+                  <?php if ($href !== ''): ?>
+                    <a href="<?= e($href) ?>" target="_blank" rel="noopener"><?= e($p['title']) ?></a>
+                  <?php else: ?>
+                    <?= e($p['title']) ?>
+                  <?php endif; ?>
+                </h3>
+                <p class="pdesc"><?= e($p['description'] ?? '') ?></p>
+                <?php if (!empty($p['tech'])): ?>
+                  <div class="langs">
+                    <?php foreach (array_slice($p['tech'], 0, 4) as $t): ?>
+                      <span class="lang"><?= e($t) ?></span>
+                    <?php endforeach; ?>
+                  </div>
+                <?php endif; ?>
+              </div>
+            </article>
+          <?php endforeach; ?>
         </div>
-      </div>
+      <?php endif; ?>
 
-      <div class="center mt-lg">
-        <a class="btn btn-glass" href="<?= e($profile['github']) ?>" target="_blank" rel="noopener"><?= icon('github') ?> See all on GitHub</a>
-      </div>
+      <?php if (!empty($all_projects)): ?>
+        <div class="tools" id="project-tools">
+          <label class="search glass">
+            <?= icon('search') ?>
+            <span class="sr-only">Search projects</span>
+            <input type="search" id="project-search" placeholder="Search projects…">
+          </label>
+          <div class="filters" id="project-filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter" data-f="all" aria-pressed="true">All (<?= count($all_projects) ?>)</button>
+            <?php foreach ($tech_list as $t): ?>
+              <button type="button" class="filter" data-f="<?= e(strtolower($t)) ?>" aria-pressed="false"><?= e($t) ?></button>
+            <?php endforeach; ?>
+            <?php if ($has_live): ?>
+              <button type="button" class="filter" data-f="live" aria-pressed="false">Live</button>
+            <?php endif; ?>
+          </div>
+        </div>
+
+        <div id="all-projects" class="grid3">
+          <?php foreach ($all_projects as $p):
+            $href        = trim((string) ($p['url'] ?? ''));
+            $img         = trim((string) ($p['image'] ?? ''));
+            $techs       = array_values(array_filter(array_map('trim', (array) ($p['tech'] ?? []))));
+            $techs_lower = array_map('strtolower', $techs);
+            $is_live     = !empty($p['live']) && $href !== '';
+            $search_blob = strtolower($p['title'] . ' ' . ($p['description'] ?? '') . ' ' . implode(' ', $techs));
+          ?>
+            <article class="pcard glass gradient-border"
+                     data-tech="<?= e('|' . implode('|', $techs_lower) . '|') ?>"
+                     data-live="<?= $is_live ? '1' : '0' ?>"
+                     data-search="<?= e($search_blob) ?>">
+              <?php if ($img !== ''): ?>
+                <?php if ($href !== ''): ?>
+                  <a class="thumb" href="<?= e($href) ?>" target="_blank" rel="noopener" tabindex="-1">
+                    <img src="<?= e(app_url($img)) ?>" alt="<?= e($p['title']) ?>" loading="lazy">
+                    <?php if ($is_live): ?><span class="tag">Live</span><?php endif; ?>
+                  </a>
+                <?php else: ?>
+                  <div class="thumb">
+                    <img src="<?= e(app_url($img)) ?>" alt="<?= e($p['title']) ?>" loading="lazy">
+                  </div>
+                <?php endif; ?>
+              <?php endif; ?>
+              <div class="pbody">
+                <h3>
+                  <?php if ($href !== ''): ?>
+                    <a href="<?= e($href) ?>" target="_blank" rel="noopener"><?= e($p['title']) ?></a>
+                  <?php else: ?>
+                    <?= e($p['title']) ?>
+                  <?php endif; ?>
+                </h3>
+                <p class="pdesc"><?= e($p['description'] ?? '') ?></p>
+                <?php if (!empty($techs)): ?>
+                  <div class="langs">
+                    <?php foreach (array_slice($techs, 0, 4) as $t): ?>
+                      <span class="lang"><?= e($t) ?></span>
+                    <?php endforeach; ?>
+                  </div>
+                <?php endif; ?>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+
+        <p class="empty" id="projects-empty" hidden>No projects match your search.</p>
+
+        <div class="center mt-lg" id="projects-view-all-wrap" hidden>
+          <button type="button" class="btn btn-glass" id="projects-view-all">View All</button>
+        </div>
+      <?php else: ?>
+        <p class="empty">No projects added yet.</p>
+      <?php endif; ?>
     </div>
   </section>
 

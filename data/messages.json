@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "msg_20261201_001",
+    "name": "Sender Name",
+    "email": "sender@example.com",
+    "subject": "Project Inquiry",
+    "message": "Hello, I would like to discuss a website project.",
+    "created_at": "2026-12-01 00:27:00"
+  }
+]

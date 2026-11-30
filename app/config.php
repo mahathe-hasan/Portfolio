@@ -11,11 +11,11 @@ $profile = [
     'location'        => 'Dhaka, Bangladesh',
     'phone'           => '01570201997',
     'phone_intl'      => '+8801570201997',
-    'linkedin'        => 'https://www.linkedin.com/in/mahathe-hasan/',
-    'linkedin_label'  => 'linkedin.com/in/mahathe-hasan',
+    'linkedin'        => 'https://www.linkedin.com/in/md-mahathe-hasan-tuhin/',
+    'linkedin_label'  => 'linkedin.com/in/md-mahathe-hasan-tuhin/',
     'email'           => 'mrmehedi112024@gmail.com',
-    'github'          => 'https://github.com/mrmehedi11',
-    'github_username' => 'mrmehedi11',
+    'github'          => 'https://github.com/mahathe-hasan',
+    'github_username' => 'mahathe-hasan',
 
     // =========================================================================
     // [PHOTO ADD] Put your photo inside "assets/img/" (e.g., profile.jpg)
@@ -109,8 +109,47 @@ $nav_items = [
 
 /* Contact form settings */
 $contact_settings = [
-    'notify_email'   => 'mrmehedi112024@gmail.com', // new messages are emailed here ('' = off)
-    'from_email'     => '',                         // e.g. 'no-reply@yourdomain.com' (recommended)
-    'inbox_password' => '',                         // set a password to turn on pages/inbox.php
-    'cooldown'       => 60,                         // seconds between messages from one visitor
+    'notify_email'   => 'mrmehedi112024@gmail.com',
+    'from_email'     => '',
+    'inbox_password' => '',
+    'cooldown'       => 60,
+];
+
+/* Portfolio Projects
+ * - 'featured' => true  : উপরের ৩টি প্রজেক্টে রাখতে চাইলে true দাও
+ * - 'featured_order'    : উপরে ১, ২, ৩ নম্বর সিরিয়াল ঠিক করে
+ * - 'live' => true/false: লাইভ হলে true, না হলে false
+ */
+$projects = [
+    [
+        'title'          => 'CRMIS Student Portal',
+        'description'    => 'Class Record & Information Management System and student portal featuring routines, notices, task tracking, and attendance reporting.',
+        'image'          => 'assets/img/crims-student.png',
+        'tech'           => ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
+        'url'            => 'https://crimsdgpi.infinityfreeapp.com/public_notice/index.php',
+        'live'           => true,
+        'featured'       => true,
+        'featured_order' => 1,
+    ],
+    [
+        'title'          => 'Tuhin.dev',
+        'description'    => 'Personal developer portfolio showcasing frontend engineering, UI motion, education, services, and interactive contact.',
+        'image'          => 'assets/img/tuhin-dev.png',
+        'tech'           => ['PHP', 'HTML5', 'CSS3', 'JavaScript'],
+        'url'            => 'https://md-mahathe-hasan-tuhin.infinityfreeapp.com/',
+        'live'           => true,
+        'featured'       => true,
+        'featured_order' => 2,
+    ],
+    [
+        'title'          => 'Fashion Zone',
+        'description'    => 'Modern, responsive fashion storefront interface designed with clean product cards, mobile-first layout, and smooth UI interactions.',
+        'image'          => 'assets/img/Fassion-zone.png',
+        'tech'           => ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
+        'url'            => '',
+        'live'           => false,
+        'featured'       => true,
+        'featured_order' => 3,
+    ],
+    
 ];

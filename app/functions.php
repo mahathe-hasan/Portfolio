@@ -38,19 +38,41 @@ function validate_contact(array $in) {
     return [$v, $err];
 }
 function save_message(array $v) {
-    $fp = @fopen(__DIR__ . '/../../data/messages.json', 'c+');
-    if (!$fp || !flock($fp, LOCK_EX)) return false;
-    $list = json_decode(stream_get_contents($fp) ?: '[]', true);
+    $dir  = dirname(__DIR__) . '/data';
+    $file = $dir . '/messages.json';
+    if (!is_dir($dir)) {
+        if (!@mkdir($dir, 0775, true) && !is_dir($dir)) {
+            return false;
+        }
+    }
+    $fp = @fopen($file, 'c+');
+    if (!$fp) return false;
+    if (!flock($fp, LOCK_EX)) {
+        fclose($fp);
+        return false;
+    }
+    rewind($fp);
+    $raw = stream_get_contents($fp);
+    $list = json_decode($raw ?: '[]', true);
     if (!is_array($list)) $list = [];
     $v['created_at'] = gmdate('c');
     $list[] = $v;
-    ftruncate($fp, 0); rewind($fp);
-    $ok = fwrite($fp, json_encode($list, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) !== false;
-    flock($fp, LOCK_UN); fclose($fp);
+    $encoded = json_encode($list, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    if ($encoded === false) {
+        flock($fp, LOCK_UN);
+        fclose($fp);
+        return false;
+    }
+    ftruncate($fp, 0);
+    rewind($fp);
+    $ok = fwrite($fp, $encoded . "\n") !== false;
+    fflush($fp);
+    flock($fp, LOCK_UN);
+    fclose($fp);
     return $ok;
 }
 function load_messages() {
-    $f = __DIR__ . '/../../data/messages.json';
+    $f = dirname(__DIR__) . '/data/messages.json';
     $l = is_file($f) ? json_decode((string) file_get_contents($f), true) : [];
     return is_array($l) ? array_reverse($l) : [];
 }

@@ -1,23 +1,30 @@
+# TUHIN.DEV — Personal Portfolio & CV Web App
+
+A responsive dark-glass personal portfolio and printable CV web application built with PHP, vanilla JavaScript, and modern CSS.
+
+## Project Structure
+
+```text
 tuhin-portfolio/
-├── index.php               # মূল হোম পেজ
-├── favicon.svg             # ওয়েবসাইটের আইকন
-├── robots.txt
-├── README.md
+├── index.php               # Main portfolio landing page
+├── favicon.svg             # Website favicon
+├── robots.txt              # Search engine crawler rules
+├── README.md               # Project documentation
 ├── app/
-│   ├── config.php          # আপনার সব তথ্য ও সোশ্যাল লিংক
-│   ├── functions.php       # হেল্পার ও সিকিউরিটি ফাংশন
-│   ├── pages/              # সব সাব-পেজ এক ফোল্ডারে
+│   ├── config.php          # Profile info, projects, skills, experience & links
+│   ├── functions.php       # Helper utilities, escaping & security functions
+│   ├── pages/              # Sub-pages
 │   │   ├── 404.php
 │   │   ├── contact.php
 │   │   ├── cv.php
 │   │   └── inbox.php
-│   └── partials/           # হেডার, নেভবার ও ফুটার
+│   └── partials/           # Shared layout components
 │       ├── head.php
 │       ├── navbar.php
 │       └── footer.php
 ├── assets/
-│   ├── css/style.css
-│   ├── js/main.js
-│   └── img/
+│   ├── css/style.css       # Theme variables, responsive layouts & print styles
+│   ├── js/main.js          # UI interactions, project search/filter & animations
+│   └── img/                # Images and visual assets
 └── data/
-    └── messages.json
+    └── messages.json       # Stored contact form messages
