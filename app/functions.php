@@ -4,9 +4,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 }
 function app_base() {
-    $root = str_replace('\\', '/', dirname(__DIR__));
-    $doc  = str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT'] ?? '');
-    if ($doc !== '' && strpos($root, $doc) === 0) {
+    $root = str_replace('\\', '/', realpath(dirname(__DIR__)) ?: dirname(__DIR__));
+    $docRaw = $_SERVER['DOCUMENT_ROOT'] ?? '';
+    $doc  = str_replace('\\', '/', ($docRaw !== '' && realpath($docRaw)) ? realpath($docRaw) : $docRaw);
+    $doc  = rtrim($doc, '/');
+    if ($doc !== '' && stripos($root, $doc) === 0) {
         $rel = trim(substr($root, strlen($doc)), '/');
         return $rel === '' ? '' : '/' . $rel;
     }
@@ -14,8 +16,68 @@ function app_base() {
 }
 function app_url($path = '') {
     $base = app_base();
-    $clean = ltrim((string) $path, '/');
-    return ($base === '' ? '' : $base) . ($clean === '' ? '/' : '/' . $clean);
+    $path = (string) $path;
+    if ($path === '' || $path === '/') {
+        return ($base === '' ? '' : $base) . '/';
+    }
+    if (preg_match('#^https?://#i', $path)) {
+        return $path;
+    }
+    if ($path[0] === '#') {
+        return ($base === '' ? '' : $base) . '/' . $path;
+    }
+    $hash = '';
+    if (($pos = strpos($path, '#')) !== false) {
+        $hash = substr($path, $pos);
+        $path = substr($path, 0, $pos);
+    }
+    $query = '';
+    if (($pos = strpos($path, '?')) !== false) {
+        $query = substr($path, $pos);
+        $path = substr($path, 0, $pos);
+    }
+    $clean = ltrim($path, '/');
+    if ($clean !== '') {
+        $clean = implode('/', array_map('rawurlencode', explode('/', $clean)));
+    }
+    return ($base === '' ? '' : $base) . ($clean === '' ? '/' : '/' . $clean) . $query . $hash;
+}
+function absolute_url($path = '') {
+    $url = app_url($path);
+    if (preg_match('#^https?://#i', $url)) {
+        return $url;
+    }
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['SERVER_PORT'] ?? '') == 443)
+        || (strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $scheme = $https ? 'https' : 'http';
+    $host = preg_replace('/[^a-z0-9.\-:]/i', '', $_SERVER['HTTP_HOST'] ?? '');
+    if ($host === '') {
+        return $url;
+    }
+    return $scheme . '://' . $host . $url;
+}
+function render_logo($logo) {
+    $logo = (string) $logo;
+    $dot = strpos($logo, '.');
+    if ($dot !== false) {
+        return e(substr($logo, 0, $dot)) . '<span class="text-gradient">' . e(substr($logo, $dot)) . '</span>';
+    }
+    return e($logo);
+}
+function sorted_featured_projects(array $projects, $limit = 3) {
+    $featured = array_values(array_filter($projects, function ($p) {
+        return !empty($p['featured']);
+    }));
+    if (empty($featured)) {
+        $featured = array_values($projects);
+    }
+    usort($featured, function ($a, $b) {
+        $oa = isset($a['featured_order']) ? (int) $a['featured_order'] : 999;
+        $ob = isset($b['featured_order']) ? (int) $b['featured_order'] : 999;
+        return $oa <=> $ob;
+    });
+    return $limit > 0 ? array_slice($featured, 0, $limit) : $featured;
 }
 function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function csrf_token() {
@@ -38,19 +100,41 @@ function validate_contact(array $in) {
     return [$v, $err];
 }
 function save_message(array $v) {
-    $fp = @fopen(__DIR__ . '/../../data/messages.json', 'c+');
-    if (!$fp || !flock($fp, LOCK_EX)) return false;
-    $list = json_decode(stream_get_contents($fp) ?: '[]', true);
+    $dir  = dirname(__DIR__) . '/data';
+    $file = $dir . '/messages.json';
+    if (!is_dir($dir)) {
+        if (!@mkdir($dir, 0775, true) && !is_dir($dir)) {
+            return false;
+        }
+    }
+    $fp = @fopen($file, 'c+');
+    if (!$fp) return false;
+    if (!flock($fp, LOCK_EX)) {
+        fclose($fp);
+        return false;
+    }
+    rewind($fp);
+    $raw = stream_get_contents($fp);
+    $list = json_decode($raw ?: '[]', true);
     if (!is_array($list)) $list = [];
     $v['created_at'] = gmdate('c');
     $list[] = $v;
-    ftruncate($fp, 0); rewind($fp);
-    $ok = fwrite($fp, json_encode($list, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) !== false;
-    flock($fp, LOCK_UN); fclose($fp);
+    $encoded = json_encode($list, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    if ($encoded === false) {
+        flock($fp, LOCK_UN);
+        fclose($fp);
+        return false;
+    }
+    ftruncate($fp, 0);
+    rewind($fp);
+    $ok = fwrite($fp, $encoded . "\n") !== false;
+    fflush($fp);
+    flock($fp, LOCK_UN);
+    fclose($fp);
     return $ok;
 }
 function load_messages() {
-    $f = __DIR__ . '/../../data/messages.json';
+    $f = dirname(__DIR__) . '/data/messages.json';
     $l = is_file($f) ? json_decode((string) file_get_contents($f), true) : [];
     return is_array($l) ? array_reverse($l) : [];
 }
@@ -87,6 +171,8 @@ function icon($name, $cls = 'icon') {
         'printer' => '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
         'check' => '<path d="M20 6 9 17l-5-5"/>',
         'refresh' => '<path d="M21 12a9 9 0 0 0-15.7-6L3 8M3 3v5h5M3 12a9 9 0 0 0 15.7 6L21 16M16 16h5v5"/>',
+        'external' => '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+        'copy' => '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
     ];
     return '<svg class="' . $cls . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$name] ?? $p['code']) . '</svg>';
 }

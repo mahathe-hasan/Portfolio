@@ -1,10 +1,22 @@
+<?php
+$cur_page = $active_page ?? 'home';
+$nav_href = function ($id) use ($cur_page) {
+    if ($cur_page !== 'home') {
+        if ($id === 'about') return app_url('app/pages/about.php');
+        if ($id === 'projects') return app_url('app/pages/projects.php');
+    }
+    return app_url('#' . $id);
+};
+?>
 <header class="site-header no-print" id="site-header">
   <nav class="nav" id="nav" aria-label="Main navigation">
-    <a href="<?= e(app_url('#home')) ?>" class="logo">TUHIN<span class="text-gradient">.DEV</span></a>
+    <a href="<?= e(app_url('')) ?>" class="logo"><?= render_logo($profile['logo'] ?? 'TUHIN.DEV') ?></a>
 
     <ul class="nav-links">
       <?php foreach ($nav_items as $id => $l): ?>
-        <li><a href="<?= e(app_url('#' . $id)) ?>" data-nav="<?= $id ?>"><?= e($l) ?></a></li>
+        <li>
+          <a href="<?= e($nav_href($id)) ?>" data-nav="<?= $id ?>"<?= $cur_page === $id ? ' class="active" aria-current="page"' : '' ?>><?= e($l) ?></a>
+        </li>
       <?php endforeach; ?>
     </ul>
 
@@ -24,7 +36,7 @@
     <ul>
       <?php $i = 1; foreach ($nav_items as $id => $l): ?>
         <li>
-          <a href="<?= e(app_url('#' . $id)) ?>" data-nav="<?= $id ?>">
+          <a href="<?= e($nav_href($id)) ?>" data-nav="<?= $id ?>"<?= $cur_page === $id ? ' class="active" aria-current="page"' : '' ?>>
             <span class="mono muted">0<?= $i++ ?></span> <?= e($l) ?>
           </a>
         </li>

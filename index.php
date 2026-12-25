@@ -1,8 +1,12 @@
 <?php
 require_once __DIR__ . '/app/functions.php';
+require_once __DIR__ . '/app/partials/project-card.php';
 
-$page_title       = $profile['name'] . ' — ' . $profile['title'];
-$page_description = 'Portfolio of ' . $profile['name'] . ', a Frontend Web Developer from ' . $profile['location'] . ' building modern, responsive websites.';
+$page_title           = $profile['name'] . ' — ' . $profile['title'];
+$page_description     = 'Portfolio of ' . $profile['name'] . ', a Frontend Web Developer from ' . $profile['location'] . ' building modern, responsive websites.';
+$show_preloader       = true;
+$show_scroll_progress = true;
+$active_page          = 'home';
 
 $flash = $_SESSION['contact_flash'] ?? null;
 unset($_SESSION['contact_flash']);
@@ -39,7 +43,7 @@ require __DIR__ . '/app/partials/navbar.php';
     <!-- Centered Full-Height Portrait Backdrop -->
     <div class="hero-backdrop-wrap" aria-hidden="true">
       <?php if ($profile['photo_url']): ?>
-        <img src="<?= e(app_url($profile['photo_url'])) ?>" alt="" class="hero-backdrop-photo">
+        <img src="<?= e(app_url($profile['photo_url'])) ?>" alt="" class="hero-backdrop-photo" fetchpriority="high" decoding="async">
       <?php else: ?>
         <div class="hero-backdrop-ph">
           <span class="monogram text-gradient">MT</span>
@@ -73,14 +77,51 @@ require __DIR__ . '/app/partials/navbar.php';
       </div>
     </div>
 
-    <!-- Bottom Centered Role Caption Pill (Desktop & Laptop Only) -->
+    <!-- Bottom Centered Role Caption Pill -->
     <div class="hero-caption fade-up">
       <span class="pulse"></span>
       <span><?= e($profile['name']) ?> — <?= e($profile['title']) ?></span>
     </div>
   </section>
 
-  <!-- ================= ABOUT SECTION ================= -->
+  <?php if (!empty($stats)): ?>
+  <!-- ================= QUICK STATS STRIP ================= -->
+  <div class="stats-wrap">
+    <div class="container">
+      <dl class="stats-strip glass gradient-border reveal">
+        <?php foreach ($stats as $st): ?>
+          <div class="stat-item">
+            <dt class="mono tiny muted upper"><?= e($st['label']) ?></dt>
+            <dd class="stat-val text-gradient" data-count="<?= e($st['value']) ?>"><?= e($st['value']) ?></dd>
+          </div>
+        <?php endforeach; ?>
+      </dl>
+    </div>
+  </div>
+  <?php endif; ?>
+
+  <!-- ================= KINETIC TECH MARQUEE ================= -->
+  <?php
+  $marquee_items = array_values(array_unique(array_merge(
+      array_column($primary_skills, 'name'),
+      ['PHP', 'MySQL', 'Modern UI'],
+      array_column($additional_skills, 'name')
+  )));
+  ?>
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <?php for ($rep = 0; $rep < 2; $rep++): ?>
+        <div class="marquee-group">
+          <?php foreach ($marquee_items as $mi): ?>
+            <span class="marquee-item mono"><?= e($mi) ?></span>
+            <span class="marquee-sep">✦</span>
+          <?php endforeach; ?>
+        </div>
+      <?php endfor; ?>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT SECTION (CONCISE PREVIEW) ================= -->
   <section id="about" class="section">
     <div class="container">
       <?php heading('01', 'About Me', 'About <em class="serif-italic text-gradient">Me</em>'); ?>
@@ -88,34 +129,23 @@ require __DIR__ . '/app/partials/navbar.php';
       <div class="about-grid">
         <div class="about-text">
           <p class="lead reveal">
-            I'm Md. Mahathe Hasan Tuhin, a Computer Science and Technology student and aspiring <em class="serif-italic text-gradient">Frontend Web Developer</em> from Dhaka, Bangladesh.
+            <?= e($about['lead_prefix']) ?> <em class="serif-italic text-gradient"><?= e($about['lead_em']) ?></em> <?= e($about['lead_suffix']) ?>
           </p>
-          <div class="reveal">
-            <h3 class="eyebrow">The journey</h3>
-            <p>I have completed professional training in Web Design and Development for Freelancing (Level 3) and Android Mobile Application Development (Level 4), with past internship experience at NextSphere Technologies.</p>
-          </div>
-          <div class="reveal">
-            <h3 class="eyebrow">What I do</h3>
-            <p>My primary focus is frontend development, where I work with HTML, CSS, JavaScript, Bootstrap, and responsive web design.</p>
-          </div>
-          <div class="reveal">
-            <h3 class="eyebrow">Where I'm heading</h3>
-            <p>I continuously work on improving my technical knowledge, developing practical projects, and learning new technologies — with the goal of growing into a frontend developer who builds fast, accessible, and genuinely useful websites.</p>
-          </div>
-          <div class="reveal">
-            <a class="btn btn-glass" href="<?= e(cv_href($profile)) ?>"><?= icon('download') ?> Download Resume / CV</a>
+          <p class="reveal">
+            <?= e($about['blocks'][1]['text'] ?? $profile['intro']) ?> <?= e($about['blocks'][0]['text'] ?? '') ?>
+          </p>
+          <div class="btn-row reveal">
+            <a class="btn btn-hero" href="<?= e(app_url('app/pages/about.php')) ?>">
+              More About Me <span class="btn-circle"><?= icon('arrow') ?></span>
+            </a>
+            <a class="btn btn-glass" href="<?= e(cv_href($profile)) ?>">
+              <?= icon('download') ?> Download CV
+            </a>
           </div>
         </div>
 
         <div class="hl-list">
-          <?php
-          $highlights = [
-              ['cap',       'CST Diploma',           'Computer Science & Technology at Dhaka Polytechnic Institute'],
-              ['award',     '2 Professional Courses','Web Design & Development (L3) and Android App Development (L4)'],
-              ['briefcase', 'Internship Background', 'Former Junior Developer Intern at NextSphere Technologies'],
-              ['target',    'Frontend Focus',        'HTML, CSS, JavaScript, Bootstrap & responsive design'],
-          ];
-          foreach ($highlights as $h): ?>
+          <?php foreach (array_slice($about['highlights'], 0, 4) as $h): ?>
             <div class="hl glass gradient-border reveal">
               <span class="tile"><?= icon($h[0]) ?></span>
               <div>
@@ -198,43 +228,31 @@ require __DIR__ . '/app/partials/navbar.php';
     </div>
   </section>
 
-  <!-- ================= PROJECTS SECTION ================= -->
-  <section id="projects" class="section">
+  <!-- ================= PROJECTS SECTION (TOP 3 FEATURED) ================= -->
+  <section id="projects" class="section section-ambient">
+    <div class="section-glow glow-right" aria-hidden="true"></div>
     <div class="container">
       <?php
       $proj_heading = "Things I've <em class=\"serif-italic text-gradient\">built</em>";
-      heading('04', 'Projects', $proj_heading, 'Loaded live from my GitHub — every project, always up to date.');
+      heading('04', 'Projects', $proj_heading, 'Selected featured projects. Explore the full archive to search and filter by technology.');
+
+      $all_projects      = array_values($projects ?? []);
+      $featured_projects = sorted_featured_projects($all_projects, 3);
       ?>
 
-      <div id="featured" class="grid3">
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-        <div class="skeleton"></div>
-      </div>
-
-      <div class="tools" id="project-tools" hidden>
-        <label class="search glass">
-          <?= icon('search') ?>
-          <span class="sr-only">Search projects</span>
-          <input type="search" id="project-search" placeholder="Search projects…">
-        </label>
-        <div class="filters" id="project-filters" role="group" aria-label="Filter projects"></div>
-      </div>
-
-      <div id="all-projects" class="grid3"></div>
-
-      <div id="projects-error" class="card glass center" hidden>
-        <p class="h3">Couldn't load projects from GitHub right now.</p>
-        <p class="muted small">You can still browse everything on my GitHub profile.</p>
-        <div class="btn-row center-row">
-          <a class="btn btn-hero" href="<?= e($profile['github']) ?>" target="_blank" rel="noopener"><?= icon('github') ?> View GitHub profile</a>
-          <button type="button" class="btn btn-glass" id="projects-retry"><?= icon('refresh') ?> Try again</button>
+      <?php if (!empty($featured_projects)): ?>
+        <div id="featured" class="grid3">
+          <?php foreach ($featured_projects as $p) { render_project_card($p, __DIR__, false); } ?>
         </div>
-      </div>
 
-      <div class="center mt-lg">
-        <a class="btn btn-glass" href="<?= e($profile['github']) ?>" target="_blank" rel="noopener"><?= icon('github') ?> See all on GitHub</a>
-      </div>
+        <div class="center mt-lg reveal">
+          <a class="btn btn-hero btn-xl" href="<?= e(app_url('app/pages/projects.php')) ?>">
+            View All Projects (<?= count($all_projects) ?>) <span class="btn-circle"><?= icon('arrow') ?></span>
+          </a>
+        </div>
+      <?php else: ?>
+        <p class="empty">No projects added yet.</p>
+      <?php endif; ?>
     </div>
   </section>
 
@@ -301,7 +319,8 @@ require __DIR__ . '/app/partials/navbar.php';
   </section>
 
   <!-- ================= CONTACT SECTION ================= -->
-  <section id="contact" class="section">
+  <section id="contact" class="section section-ambient">
+    <div class="section-glow glow-left" aria-hidden="true"></div>
     <div class="container">
       <?php
       $contact_heading = "Let's Build Something <em class=\"serif-italic text-gradient\">Great Together</em>";
@@ -313,18 +332,25 @@ require __DIR__ . '/app/partials/navbar.php';
         <div class="stack reveal">
           <?php
           $contacts = [
-              ['phone',  'Phone',  $profile['phone'],                        'tel:' . $profile['phone_intl']],
-              ['mail',   'Email',  $profile['email'],                        'mailto:' . $profile['email']],
-              ['github', 'GitHub', 'github.com/' . $profile['github_username'], $profile['github']],
+              ['phone',  'Phone',  $profile['phone'],                           'tel:' . $profile['phone_intl'], $profile['phone']],
+              ['mail',   'Email',  $profile['email'],                           'mailto:' . $profile['email'],   $profile['email']],
+              ['github', 'GitHub', 'github.com/' . $profile['github_username'], $profile['github'],              ''],
           ];
           foreach ($contacts as $c): ?>
-            <a class="contact-card glass" href="<?= e($c[3]) ?>"<?= $c[0] === 'github' ? ' target="_blank" rel="noopener"' : '' ?>>
-              <span class="tile"><?= icon($c[0]) ?></span>
-              <span class="min0">
-                <span class="mono tiny muted upper"><?= $c[1] ?></span>
-                <span class="cval"><?= e($c[2]) ?></span>
-              </span>
-            </a>
+            <div class="contact-card glass">
+              <a class="contact-card-link" href="<?= e($c[3]) ?>"<?= $c[0] === 'github' ? ' target="_blank" rel="noopener"' : '' ?>>
+                <span class="tile"><?= icon($c[0]) ?></span>
+                <span class="min0">
+                  <span class="mono tiny muted upper"><?= $c[1] ?></span>
+                  <span class="cval"><?= e($c[2]) ?></span>
+                </span>
+              </a>
+              <?php if ($c[4] !== ''): ?>
+                <button type="button" class="copy-btn" data-copy="<?= e($c[4]) ?>" data-copy-label="<?= e($c[1]) ?>" aria-label="Copy <?= e($c[1]) ?>" title="Copy <?= e($c[1]) ?>">
+                  <?= icon('copy', 'icon xs') ?>
+                </button>
+              <?php endif; ?>
+            </div>
           <?php endforeach; ?>
 
           <div class="two">
@@ -364,7 +390,10 @@ require __DIR__ . '/app/partials/navbar.php';
           </div>
 
           <div class="field">
-            <label for="message">Message</label>
+            <div class="field-head">
+              <label for="message">Message</label>
+              <span class="mono tiny muted" id="msg-count"><?= slen($old['message'] ?? '') ?> / 2000</span>
+            </div>
             <textarea id="message" name="message" rows="6" placeholder="Tell me about your project or opportunity…" maxlength="2000"<?= field_attr('message', $errs) ?>><?= e($old['message'] ?? '') ?></textarea>
             <p class="ferr" data-error-for="message" role="alert"><?= e($errs['message'] ?? '') ?></p>
           </div>
@@ -383,4 +412,7 @@ require __DIR__ . '/app/partials/navbar.php';
   </section>
 </main>
 
-<?php require __DIR__ . '/app/partials/footer.php'; ?>
+<?php
+require __DIR__ . '/app/partials/project-modal.php';
+require __DIR__ . '/app/partials/footer.php';
+?>

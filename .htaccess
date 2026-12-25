@@ -1,0 +1,33 @@
+# Disable directory listing
+Options -Indexes
+
+# Block direct access to sensitive files
+<FilesMatch "^(config\.php|functions\.php|messages\.json|ADD-YOUR-PHOTO-HERE\.txt|README\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Basic security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Optional Clean URLs (/projects, /about, /cv) & Custom 404 Fallback
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^projects/?$ app/pages/projects.php [L,QSA]
+    RewriteRule ^about/?$ app/pages/about.php [L,QSA]
+    RewriteRule ^cv/?$ app/pages/cv.php [L,QSA]
+
+    # Route unknown URLs to the custom 404 error page
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ app/pages/404.php [L]
+</IfModule>

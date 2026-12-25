@@ -1,50 +1,48 @@
 <footer class="site-footer">
   <div class="container">
-    <p class="footer-mark" aria-hidden="true">TUHIN.DEV</p>
+    <p class="footer-mark" aria-hidden="true"><?= e($profile['logo'] ?? 'TUHIN.DEV') ?></p>
 
     <div class="footer-grid">
-      <div>
-        <p class="logo">TUHIN<span class="text-gradient">.DEV</span></p>
-        <p class="mt"><?= e($profile['name']) ?></p>
-        <p class="muted small"><?= e($profile['title']) ?></p>
+      <div class="footer-brand">
+        <a href="<?= e(app_url('')) ?>" class="footer-logo">
+          Tuhin<sup class="footer-logo-sup text-gradient">Dev.</sup>
+        </a>
+        <p class="footer-note muted"><?= e($profile['footer_note'] ?? $profile['intro']) ?></p>
+
+        <div class="footer-socials" aria-label="Social links">
+          <a class="footer-social-btn" href="<?= e(cv_href($profile)) ?>" aria-label="Resume / CV" title="Resume / CV">
+            <?= icon('briefcase') ?>
+          </a>
+          <?php if (!empty($profile['linkedin'])): ?>
+            <a class="footer-social-btn" href="<?= e($profile['linkedin']) ?>" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <?= icon('linkedin') ?>
+            </a>
+          <?php endif; ?>
+          <?php if (!empty($profile['github'])): ?>
+            <a class="footer-social-btn" href="<?= e($profile['github']) ?>" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <?= icon('github') ?>
+            </a>
+          <?php endif; ?>
+          <?php if (!empty($profile['email'])): ?>
+            <a class="footer-social-btn" href="mailto:<?= e($profile['email']) ?>" aria-label="Email" title="Email">
+              <?= icon('mail') ?>
+            </a>
+          <?php endif; ?>
+        </div>
       </div>
 
-      <nav aria-label="Footer navigation">
-        <p class="eyebrow muted">Quick links</p>
-        <ul class="footer-links">
-          <?php foreach ($nav_items as $id => $l): ?>
-            <li><a href="<?= e(app_url('#' . $id)) ?>"><?= e($l) ?></a></li>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-col-title mono">PAGES</p>
+        <ul class="footer-pages">
+          <?php foreach ($nav_items as $id => $l):
+            $fhref = ($id === 'about')
+                ? app_url('app/pages/about.php')
+                : (($id === 'projects') ? app_url('app/pages/projects.php') : app_url('#' . $id));
+          ?>
+            <li><a href="<?= e($fhref) ?>"><?= e($l) ?></a></li>
           <?php endforeach; ?>
         </ul>
       </nav>
-
-      <div>
-        <p class="eyebrow muted">Get in touch</p>
-        <ul class="footer-contact">
-          <li>
-            <a href="<?= e($profile['github']) ?>" target="_blank" rel="noopener">
-              <?= icon('github') ?> github.com/<?= e($profile['github_username']) ?>
-            </a>
-          </li>
-          <li>
-            <a href="mailto:<?= e($profile['email']) ?>">
-              <?= icon('mail') ?> <?= e($profile['email']) ?>
-            </a>
-          </li>
-          <li>
-            <a href="tel:<?= e($profile['phone_intl']) ?>">
-              <?= icon('phone') ?> <?= e($profile['phone']) ?>
-            </a>
-          </li>
-          <?php if (!empty($profile['linkedin'])): ?>
-            <li>
-              <a href="<?= e($profile['linkedin']) ?>" target="_blank" rel="noopener">
-                <?= icon('linkedin') ?> <?= e($profile['linkedin_label'] ?: 'LinkedIn') ?>
-              </a>
-            </li>
-          <?php endif; ?>
-        </ul>
-      </div>
     </div>
 
     <div class="footer-bottom">
@@ -61,6 +59,6 @@
 <script>
   window.PORTFOLIO = <?= json_encode(['github' => $profile['github_username'], 'typing' => $profile['typing_lines']], JSON_HEX_TAG) ?>;
 </script>
-<script src="<?= e(app_url('assets/js/main.js')) ?>?v=5" defer></script>
+<script src="<?= e(app_url('assets/js/main.js')) ?>?v=13" defer></script>
 </body>
 </html>

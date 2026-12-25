@@ -1,11 +1,15 @@
 <?php
-/** Private inbox for contact messages. Set 'inbox_password' in includes/config.php to turn it on. */
+/** Private inbox for contact messages. Set 'inbox_password' in app/config.php to turn it on. */
 require_once __DIR__ . '/../functions.php';
 header('X-Robots-Tag: noindex');
 $pw = (string) $contact_settings['inbox_password'];
 if ($pw === '') { require __DIR__ . '/404.php'; exit; }
 $error = '';
-if (isset($_POST['logout'])) { unset($_SESSION['inbox_ok']); header('Location: ' . app_url('app/pages/inbox.php'), true, 303); exit; }
+if (isset($_POST['logout']) && csrf_valid($_POST['csrf'] ?? null)) {
+    unset($_SESSION['inbox_ok']);
+    header('Location: ' . app_url('app/pages/inbox.php'), true, 303);
+    exit;
+}
 if (isset($_POST['password'])) {
     if (csrf_valid($_POST['csrf'] ?? null) && hash_equals($pw, (string) $_POST['password'])) {
         session_regenerate_id(true); $_SESSION['inbox_ok'] = true; header('Location: ' . app_url('app/pages/inbox.php'), true, 303); exit;
@@ -26,7 +30,10 @@ require __DIR__ . '/../partials/head.php';
 <?php else: $msgs = load_messages(); ?>
   <div class="toolbar">
     <a class="btn btn-ghost" href="<?= e(app_url('index.php')) ?>"><?= icon('left') ?> Back to site</a>
-    <form method="post"><button class="btn btn-glass" name="logout" value="1">Log out</button></form>
+    <form method="post">
+      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+      <button class="btn btn-glass" name="logout" value="1">Log out</button>
+    </form>
   </div>
   <article class="cv glass">
     <h1>Inbox <span class="muted small">(<?= count($msgs) ?>)</span></h1>

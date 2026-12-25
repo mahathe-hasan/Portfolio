@@ -11,11 +11,11 @@ $profile = [
     'location'        => 'Dhaka, Bangladesh',
     'phone'           => '01570201997',
     'phone_intl'      => '+8801570201997',
-    'linkedin'        => 'https://www.linkedin.com/in/mahathe-hasan/',
-    'linkedin_label'  => 'linkedin.com/in/mahathe-hasan',
+    'linkedin'        => 'https://www.linkedin.com/in/md-mahathe-hasan-tuhin/',
+    'linkedin_label'  => 'linkedin.com/in/md-mahathe-hasan-tuhin/',
     'email'           => 'mrmehedi112024@gmail.com',
-    'github'          => 'https://github.com/mrmehedi11',
-    'github_username' => 'mrmehedi11',
+    'github'          => 'https://github.com/mahathe-hasan',
+    'github_username' => 'mahathe-hasan',
 
     // =========================================================================
     // [PHOTO ADD] Put your photo inside "assets/img/" (e.g., profile.jpg)
@@ -30,6 +30,40 @@ $profile = [
         'Creative Frontend Solutions',
     ],
     'intro'           => "I'm a passionate Frontend Web Developer from Bangladesh who loves building modern, responsive, and user-friendly websites. I enjoy transforming creative ideas into functional digital experiences using modern web technologies.",
+    'footer_note'     => 'Frontend Web Developer crafting modern, responsive websites. This site is my personal portfolio showcase.',
+];
+
+$stats = [
+    ['value' => '3+',   'label' => 'Featured Projects'],
+    ['value' => '2',    'label' => 'Skill Certifications'],
+    ['value' => '1',    'label' => 'Industry Internship'],
+    ['value' => '100%', 'label' => 'Responsive Focus'],
+];
+
+$about = [
+    'lead_prefix' => "I'm Md. Mahathe Hasan Tuhin, a Computer Science and Technology student and aspiring",
+    'lead_em'     => 'Frontend Web Developer',
+    'lead_suffix' => 'from Dhaka, Bangladesh.',
+    'blocks'      => [
+        [
+            'heading' => 'The journey',
+            'text'    => 'I have completed professional training in Web Design and Development for Freelancing (Level 3) and Android Mobile Application Development (Level 4), with past internship experience at NextSphere Technologies.',
+        ],
+        [
+            'heading' => 'What I do',
+            'text'    => 'My primary focus is frontend development, where I work with HTML, CSS, JavaScript, Bootstrap, and responsive web design.',
+        ],
+        [
+            'heading' => "Where I'm heading",
+            'text'    => 'I continuously work on improving my technical knowledge, developing practical projects, and learning new technologies — with the goal of growing into a frontend developer who builds fast, accessible, and genuinely useful websites.',
+        ],
+    ],
+    'highlights'  => [
+        ['cap',       'CST Diploma',            'Computer Science & Technology at Dhaka Polytechnic Institute'],
+        ['award',     '2 Professional Courses', 'Web Design & Development (L3) and Android App Development (L4)'],
+        ['briefcase', 'Internship Background',  'Former Junior Developer Intern at NextSphere Technologies'],
+        ['target',    'Frontend Focus',         'HTML, CSS, JavaScript, Bootstrap & responsive design'],
+    ],
 ];
 
 $experience = [
@@ -39,7 +73,11 @@ $experience = [
         'period'      => 'Former Intern',
         'location'    => '',
         'description' => 'Worked as a Junior Developer Intern at NextSphere Technologies, gaining hands-on experience in modern frontend development workflows, responsive UI building, and collaborative problem-solving.',
-        'highlights'  => [],
+        'highlights'  => [
+            'Built responsive user interfaces using HTML5, CSS3, JavaScript, and Bootstrap.',
+            'Collaborated with senior developers on frontend workflows and UI bug fixes.',
+            'Improved cross-device layout consistency and mobile usability across web pages.',
+        ],
     ],
 ];
 
@@ -104,13 +142,70 @@ $nav_items = [
     'experience' => 'Experience',
     'projects'   => 'Projects',
     'education'  => 'Education',
+    'services'   => 'Services',
     'contact'    => 'Contact',
 ];
 
 /* Contact form settings */
 $contact_settings = [
-    'notify_email'   => 'mrmehedi112024@gmail.com', // new messages are emailed here ('' = off)
-    'from_email'     => '',                         // e.g. 'no-reply@yourdomain.com' (recommended)
-    'inbox_password' => '',                         // set a password to turn on pages/inbox.php
-    'cooldown'       => 60,                         // seconds between messages from one visitor
+    'notify_email'   => 'mrmehedi112024@gmail.com',
+    'from_email'     => '',
+    'inbox_password' => '',
+    'cooldown'       => 60,
+];
+
+/* Portfolio Projects
+ * - 'featured' => true  : উপরের ৩টি প্রজেক্টে রাখতে চাইলে true দাও
+ * - 'featured_order'    : উপরে ১, ২, ৩ নম্বর সিরিয়াল ঠিক করে
+ * - 'live' => true/false: লাইভ হলে true, না হলে false
+ */
+$projects = [
+    [
+        'title'          => 'CRMIS Student Portal',
+        'description'    => 'Class Record & Information Management System and student portal featuring routines, notices, task tracking, and attendance reporting.',
+        'features'       => [
+            'Centralized class routine, notice board, and daily academic updates.',
+            'Student task tracking and attendance reporting dashboard.',
+            'Responsive PHP & MySQL backend built for fast mobile and desktop access.',
+        ],
+        'image'          => 'assets/img/crims-student.png',
+        'tech'           => ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
+        'url'            => 'https://crimsdgpi.infinityfreeapp.com/public_notice/index.php',
+        'github'         => '',
+        'live'           => true,
+        'featured'       => true,
+        'featured_order' => 1,
+    ],
+    [
+        'title'          => 'Tuhin.dev',
+        'description'    => 'Personal developer portfolio showcasing frontend engineering, UI motion, education, services, and interactive contact.',
+        'features'       => [
+            'Editorial dark obsidian glassmorphism with custom cursor and card spotlights.',
+            'Dynamic PHP architecture with printable A4 CV and AJAX contact form.',
+            'SEO structured data, responsive breakpoints, and accessible interactions.',
+        ],
+        'image'          => 'assets/img/tuhin-dev.png',
+        'tech'           => ['PHP', 'HTML5', 'CSS3', 'JavaScript'],
+        'url'            => 'https://md-mahathe-hasan-tuhin.infinityfreeapp.com/',
+        'github'         => '',
+        'live'           => true,
+        'featured'       => true,
+        'featured_order' => 2,
+    ],
+    [
+        'title'          => 'Fashion Zone',
+        'description'    => 'Modern, responsive fashion storefront interface designed with clean product cards, mobile-first layout, and smooth UI interactions.',
+        'features'       => [
+            'Clean e-commerce product grid with clear visual hierarchy and pricing.',
+            'Mobile-first Bootstrap & CSS3 layout tailored for smooth browsing.',
+            'Interactive storefront sections designed for high-conversion UX.',
+        ],
+        'image'          => 'assets/img/fashion-zone.png',
+        'tech'           => ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
+        'url'            => '',
+        'github'         => '',
+        'live'           => false,
+        'featured'       => true,
+        'featured_order' => 3,
+    ],
 ];
