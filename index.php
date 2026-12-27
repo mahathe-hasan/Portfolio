@@ -1,9 +1,10 @@
 <?php
-require_once __DIR__ . '/app/functions.php';
-require_once __DIR__ . '/app/partials/project-card.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/partials/project-card.php';
+track_visit('home');
 
-$page_title           = $profile['name'] . ' — ' . $profile['title'];
-$page_description     = 'Portfolio of ' . $profile['name'] . ', a Frontend Web Developer from ' . $profile['location'] . ' building modern, responsive websites.';
+$page_title           = ($profile['logo'] ?? 'TUHIN.DEV') . ' — ' . $profile['name'] . ' | ' . $profile['title'];
+$page_description     = 'TUHIN.DEV — Official portfolio of ' . $profile['name'] . ', a Frontend Web Developer from ' . $profile['location'] . ' building modern, responsive websites.';
 $show_preloader       = true;
 $show_scroll_progress = true;
 $active_page          = 'home';
@@ -27,8 +28,8 @@ function field_attr($k, $errs) {
     return isset($errs[$k]) ? ' aria-invalid="true"' : '';
 }
 
-require __DIR__ . '/app/partials/head.php';
-require __DIR__ . '/app/partials/navbar.php';
+require __DIR__ . '/includes/partials/head.php';
+require __DIR__ . '/includes/partials/navbar.php';
 ?>
 
 <main id="main">
@@ -135,7 +136,7 @@ require __DIR__ . '/app/partials/navbar.php';
             <?= e($about['blocks'][1]['text'] ?? $profile['intro']) ?> <?= e($about['blocks'][0]['text'] ?? '') ?>
           </p>
           <div class="btn-row reveal">
-            <a class="btn btn-hero" href="<?= e(app_url('app/pages/about.php')) ?>">
+            <a class="btn btn-hero" href="<?= e(app_url('about.php')) ?>">
               More About Me <span class="btn-circle"><?= icon('arrow') ?></span>
             </a>
             <a class="btn btn-glass" href="<?= e(cv_href($profile)) ?>">
@@ -185,7 +186,7 @@ require __DIR__ . '/app/partials/navbar.php';
         <div class="chips">
           <?php foreach ($additional_skills as $s): ?>
             <span class="chip glass">
-              <img src="<?= e($s['icon']) ?>" alt="" width="20" height="20"> <?= e($s['name']) ?>
+              <?php if (!empty($s['icon'])): ?><img src="<?= e($s['icon']) ?>" alt="" width="20" height="20"> <?php endif; ?><?= e($s['name']) ?>
             </span>
           <?php endforeach; ?>
         </div>
@@ -246,7 +247,7 @@ require __DIR__ . '/app/partials/navbar.php';
         </div>
 
         <div class="center mt-lg reveal">
-          <a class="btn btn-hero btn-xl" href="<?= e(app_url('app/pages/projects.php')) ?>">
+          <a class="btn btn-hero btn-xl" href="<?= e(app_url('projects.php')) ?>">
             View All Projects (<?= count($all_projects) ?>) <span class="btn-circle"><?= icon('arrow') ?></span>
           </a>
         </div>
@@ -306,12 +307,12 @@ require __DIR__ . '/app/partials/navbar.php';
         $ic = ['devices', 'code', 'target', 'refresh', 'briefcase', 'award'];
         foreach ($services as $i => $s): ?>
           <div class="ed-service reveal">
-            <span class="ed-num mono">0<?= $i + 1 ?></span>
+            <span class="ed-num mono"><?= sprintf('%02d', $i + 1) ?></span>
             <div class="ed-main">
               <h3><?= e($s[0]) ?></h3>
               <p class="muted small"><?= e($s[1]) ?></p>
             </div>
-            <span class="ed-arrow"><?= icon($ic[$i], 'icon') ?></span>
+            <span class="ed-arrow"><?= icon($ic[$i % count($ic)], 'icon') ?></span>
           </div>
         <?php endforeach; ?>
       </div>
@@ -363,10 +364,10 @@ require __DIR__ . '/app/partials/navbar.php';
           </div>
         </div>
 
-        <form id="contact-form" class="form glass gradient-border reveal" action="<?= e(app_url('app/pages/contact.php')) ?>" method="post" novalidate>
+        <form id="contact-form" class="form glass gradient-border reveal" action="<?= e(app_url('actions/contact.php')) ?>" method="post" novalidate>
           <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
           <div class="hp" aria-hidden="true">
-            <input type="text" name="website" tabindex="-1" autocomplete="off">
+            <input type="text" name="hp_fax_number" value="" tabindex="-1" autocomplete="new-password">
           </div>
 
           <div class="two">
@@ -413,6 +414,6 @@ require __DIR__ . '/app/partials/navbar.php';
 </main>
 
 <?php
-require __DIR__ . '/app/partials/project-modal.php';
-require __DIR__ . '/app/partials/footer.php';
+require __DIR__ . '/includes/partials/project-modal.php';
+require __DIR__ . '/includes/partials/footer.php';
 ?>

@@ -1,8 +1,8 @@
 # Disable directory listing
 Options -Indexes
 
-# Block direct access to sensitive files
-<FilesMatch "^(config\.php|functions\.php|messages\.json|ADD-YOUR-PHOTO-HERE\.txt|README\.md)$">
+# Block hidden files (.git, .env, .htaccess, etc.) and sensitive extensions
+<FilesMatch "(^\.|^(config|functions)\.php$|\.(json|log|bak|sql|ini|env)$|^README\.md$)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -12,22 +12,32 @@ Options -Indexes
     </IfModule>
 </FilesMatch>
 
-# Basic security headers
+# Hardened HTTP Security Headers
 <IfModule mod_headers.c>
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "SAMEORIGIN"
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.jsdelivr.net; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+    Header always unset X-Powered-By
 </IfModule>
 
-# Optional Clean URLs (/projects, /about, /cv) & Custom 404 Fallback
+# Custom Error Documents (for root live hosting)
+ErrorDocument 403 /error/403.php
+ErrorDocument 404 /error/404.php
+ErrorDocument 500 /error/500.php
+ErrorDocument 503 /error/503.php
+
+# Clean URLs (/projects, /about, /cv) & Custom 404 Fallback
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^projects/?$ app/pages/projects.php [L,QSA]
-    RewriteRule ^about/?$ app/pages/about.php [L,QSA]
-    RewriteRule ^cv/?$ app/pages/cv.php [L,QSA]
+    RewriteRule ^\.git - [F,L]
+    RewriteRule ^projects/?$ projects.php [L,QSA]
+    RewriteRule ^about/?$ about.php [L,QSA]
+    RewriteRule ^cv/?$ cv.php [L,QSA]
 
     # Route unknown URLs to the custom 404 error page
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ app/pages/404.php [L]
+    RewriteRule ^ error/404.php [L]
 </IfModule>

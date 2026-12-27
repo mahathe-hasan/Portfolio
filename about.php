@@ -1,15 +1,16 @@
 <?php
-require_once __DIR__ . '/../functions.php';
+require_once __DIR__ . '/includes/functions.php';
+track_visit('about');
 
-$root_dir             = dirname(__DIR__, 2);
-$page_title           = 'About — ' . $profile['name'];
-$page_description     = 'Learn more about ' . $profile['name'] . ', a ' . $profile['title'] . ' from ' . $profile['location'] . ' — background, experience, education, and skills.';
+$root_dir             = __DIR__;
+$page_title           = 'About ' . $profile['name'] . ' — ' . ($profile['logo'] ?? 'TUHIN.DEV');
+$page_description     = 'TUHIN.DEV — Learn more about ' . $profile['name'] . ', a ' . $profile['title'] . ' from ' . $profile['location'] . ' — background, experience, education, and skills.';
 $active_page          = 'about';
 $show_scroll_progress = true;
 $has_photo            = !empty($profile['photo_url']) && is_file($root_dir . '/' . ltrim($profile['photo_url'], '/'));
 
-require __DIR__ . '/../partials/head.php';
-require __DIR__ . '/../partials/navbar.php';
+require __DIR__ . '/includes/partials/head.php';
+require __DIR__ . '/includes/partials/navbar.php';
 ?>
 
 <main id="main">
@@ -182,7 +183,7 @@ require __DIR__ . '/../partials/navbar.php';
           <p class="muted small mt">Browse all my projects, live demos, and frontend interfaces.</p>
         </div>
         <div class="cta-banner-actions">
-          <a class="btn btn-hero btn-xl" href="<?= e(app_url('app/pages/projects.php')) ?>">View All Projects <span class="btn-circle"><?= icon('arrow') ?></span></a>
+          <a class="btn btn-hero btn-xl" href="<?= e(app_url('projects.php')) ?>">View All Projects <span class="btn-circle"><?= icon('arrow') ?></span></a>
           <a class="btn btn-glass btn-xl" href="<?= e(app_url('#contact')) ?>">Contact Me</a>
         </div>
       </div>
@@ -190,4 +191,4 @@ require __DIR__ . '/../partials/navbar.php';
   </section>
 </main>
 
-<?php require __DIR__ . '/../partials/footer.php'; ?>
+<?php require __DIR__ . '/includes/partials/footer.php'; ?>

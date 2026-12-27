@@ -1,0 +1,477 @@
+/* ==========================================================================
+   TUHIN.DEV — Editorial Error Pages & Interactive Arcade Theme
+   Author: MD. MAHATHE HASAN TUHIN
+   ========================================================================== */
+
+:root {
+  --fd: "Syne", system-ui, sans-serif;
+  --fs: "Manrope", system-ui, sans-serif;
+  --fm: "JetBrains Mono", ui-monospace, monospace;
+  --fserif: "Instrument Serif", Georgia, serif;
+
+  --bg: oklch(0.115 0.018 255);
+  --fg: oklch(0.965 0.008 240);
+  --muted: oklch(0.74 0.018 245);
+  --primary: oklch(0.66 0.2 245);
+  --glow: oklch(0.71 0.17 215);
+  --electric: oklch(0.76 0.15 188);
+  --secondary: oklch(0.18 0.024 255);
+  --danger: oklch(0.66 0.2 22);
+  --success: oklch(0.74 0.16 155);
+  --border: oklch(1 0 0 / 11%);
+  --glass: oklch(0.165 0.024 255 / 68%);
+  --glass-b: oklch(0.75 0.1 225 / 18%);
+  --grad: linear-gradient(125deg, var(--primary), var(--glow) 52%, var(--electric));
+}
+
+/* Distinct Per-Error Color Themes */
+body.theme-404 {
+  --bg: oklch(0.115 0.022 275);
+  --primary: oklch(0.64 0.22 285);   /* Electric Violet */
+  --glow: oklch(0.70 0.18 235);      /* Sky Blue */
+  --electric: oklch(0.78 0.16 192);  /* Luminous Cyan */
+  --glass-b: oklch(0.72 0.14 275 / 22%);
+  --grad: linear-gradient(125deg, var(--primary), var(--glow) 52%, var(--electric));
+}
+
+body.theme-403 {
+  --bg: oklch(0.118 0.022 10);
+  --primary: oklch(0.63 0.23 15);    /* Crimson Rose */
+  --glow: oklch(0.70 0.20 35);       /* Warm Coral */
+  --electric: oklch(0.78 0.16 70);   /* Amber Gold */
+  --glass-b: oklch(0.70 0.16 20 / 24%);
+  --grad: linear-gradient(125deg, var(--primary), var(--glow) 52%, var(--electric));
+}
+
+body.theme-500 {
+  --bg: oklch(0.118 0.022 35);
+  --primary: oklch(0.66 0.22 38);    /* Blaze Orange */
+  --glow: oklch(0.64 0.22 22);       /* Fiery Red */
+  --electric: oklch(0.80 0.17 82);   /* Electric Yellow */
+  --glass-b: oklch(0.72 0.16 40 / 24%);
+  --grad: linear-gradient(125deg, var(--primary), var(--glow) 52%, var(--electric));
+}
+
+body.theme-503 {
+  --bg: oklch(0.115 0.020 170);
+  --primary: oklch(0.68 0.18 162);   /* Emerald Mint */
+  --glow: oklch(0.74 0.15 182);      /* Bright Teal */
+  --electric: oklch(0.82 0.16 90);   /* Solar Gold */
+  --glass-b: oklch(0.74 0.14 168 / 22%);
+  --grad: linear-gradient(125deg, var(--primary), var(--glow) 52%, var(--electric));
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; }
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.65 var(--fs);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.err-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.err-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(oklch(0.75 0.1 225 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.75 0.1 225 / 5%) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 30%, transparent 80%);
+}
+.err-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.45;
+}
+.err-orb-1 {
+  width: 30rem;
+  height: 30rem;
+  top: -8rem;
+  left: -6rem;
+  background: color-mix(in oklab, var(--primary) 35%, transparent);
+}
+.err-orb-2 {
+  width: 26rem;
+  height: 26rem;
+  bottom: -8rem;
+  right: -6rem;
+  background: color-mix(in oklab, var(--electric) 30%, transparent);
+}
+
+.err-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .err-shell { padding: 2rem 2rem 3rem; }
+}
+
+.err-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.err-brand {
+  display: inline-flex;
+  align-items: flex-start;
+  text-decoration: none;
+  font: 800 1.35rem/1 var(--fs);
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+.err-brand sup {
+  font-size: 0.65rem;
+  font-weight: 700;
+  margin-left: 0.2rem;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.err-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--muted);
+  font: 500 0.75rem var(--fm);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.err-ref:hover { border-color: var(--electric); color: var(--fg); }
+
+.err-main {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .err-main {
+    grid-template-columns: 1fr 1.08fr;
+    gap: 3rem;
+  }
+}
+
+.mono { font-family: var(--fm); }
+.muted { color: var(--muted); }
+.serif {
+  font-family: var(--fserif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+}
+.tg {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.err-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-b);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  font: 500 0.72rem var(--fm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--electric);
+}
+.err-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--electric);
+  box-shadow: 0 0 10px var(--electric);
+}
+.err-code {
+  font: 800 clamp(4.75rem, 15vw, 7.5rem) / 0.95 var(--fd);
+  letter-spacing: -0.05em;
+  margin-top: 0.85rem;
+}
+.err-title {
+  font: 700 clamp(1.65rem, 3.6vw, 2.35rem) / 1.18 var(--fd);
+  letter-spacing: -0.025em;
+  margin-top: 0.75rem;
+}
+.err-desc {
+  margin-top: 0.9rem;
+  max-width: 30rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.err-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--secondary) 75%, transparent);
+  font: 500 0.76rem var(--fm);
+  color: var(--muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.err-path b { color: var(--electric); }
+
+.err-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.95rem;
+  padding: 0 1.45rem;
+  border-radius: 999px;
+  font: 600 0.9rem var(--fs);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.btn-primary {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 16px 40px -14px color-mix(in oklab, var(--glow) 60%, transparent);
+}
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-glass {
+  background: var(--glass);
+  border-color: var(--glass-b);
+  color: var(--fg);
+  backdrop-filter: blur(12px);
+}
+.btn-glass:hover { border-color: var(--electric); transform: translateY(-2px); }
+.btn-sm { height: 2.3rem; padding: 0 1rem; font-size: 0.8rem; }
+
+.err-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.5rem;
+  font-size: 0.86rem;
+}
+.err-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.err-links a:hover { color: var(--electric); }
+
+/* Game Console Panel */
+.arcade {
+  border-radius: 1.5rem;
+  border: 1px solid var(--glass-b);
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 0 oklch(1 0 0 / 12%) inset, 0 30px 60px -30px oklch(0 0 0 / 75%);
+  overflow: hidden;
+}
+.arcade-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  font: 500 0.75rem var(--fm);
+  color: var(--muted);
+}
+.arcade-title { color: var(--fg); font-weight: 600; }
+.arcade-stats { display: flex; gap: 1rem; }
+.arcade-stats b { color: var(--electric); }
+
+.arcade-stage {
+  position: relative;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.arcade-canvas {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: oklch(0.095 0.016 255);
+  touch-action: none;
+}
+.arcade-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1.2rem;
+  border-top: 1px solid var(--border);
+  font: 500 0.75rem var(--fm);
+  color: var(--muted);
+}
+
+/* Mobile D-Pad for Snake */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 2.75rem);
+  gap: 0.4rem;
+}
+@media (min-width: 960px) {
+  .dpad { display: none; }
+}
+.dpad button {
+  height: 2.6rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--fg);
+  font: 700 1rem var(--fs);
+  cursor: pointer;
+}
+.dpad button:active { border-color: var(--electric); background: color-mix(in oklab, var(--primary) 25%, var(--secondary)); }
+
+/* Memory Matrix (403) */
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(56px, 78px));
+  gap: 0.6rem;
+  justify-content: center;
+  width: 100%;
+}
+.mem-card {
+  aspect-ratio: 1 / 1;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background: oklch(0.14 0.022 255);
+  color: transparent;
+  font: 700 1.2rem var(--fm);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.mem-card:hover { border-color: var(--primary); }
+.mem-card.open {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--primary) 22%, var(--secondary));
+  border-color: var(--electric);
+  transform: scale(1.03);
+}
+.mem-card.matched {
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 14%, var(--secondary));
+  border-color: color-mix(in oklab, var(--success) 55%, transparent);
+  cursor: default;
+}
+
+/* Bug Catcher (500) */
+.bug-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(76px, 108px));
+  gap: 0.7rem;
+  justify-content: center;
+  width: 100%;
+}
+.bug-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: oklch(0.13 0.02 255);
+  color: var(--muted);
+  font: 700 1.4rem var(--fm);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.bug-cell.bug {
+  background: color-mix(in oklab, var(--danger) 24%, var(--secondary));
+  border-color: var(--danger);
+  color: #fff;
+  box-shadow: 0 0 24px -6px var(--danger);
+  transform: scale(1.04);
+}
+.bug-cell.hit {
+  background: color-mix(in oklab, var(--success) 24%, var(--secondary));
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* Reaction Pulse (503) */
+.pulse-pad {
+  width: 100%;
+  min-height: 14.5rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--border);
+  background: oklch(0.13 0.02 255);
+  color: var(--fg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+.pulse-pad.wait {
+  background: color-mix(in oklab, var(--danger) 18%, var(--secondary));
+  border-color: color-mix(in oklab, var(--danger) 60%, transparent);
+}
+.pulse-pad.go {
+  background: color-mix(in oklab, var(--success) 22%, var(--secondary));
+  border-color: var(--success);
+  box-shadow: 0 0 36px -10px var(--success);
+}
+.pulse-big { font: 800 clamp(1.6rem, 4vw, 2.4rem) var(--fd); }
+
+.err-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}

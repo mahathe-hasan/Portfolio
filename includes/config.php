@@ -21,9 +21,9 @@ $profile = [
     // [PHOTO ADD] Put your photo inside "assets/img/" (e.g., profile.jpg)
     // and write 'assets/img/profile.jpg' inside the quotes below:
     // =========================================================================
-    'photo_url'       => 'assets/img/Md. Mahathe Hasan Tuhin.png',
+    'photo_url'       => 'assets/img/profile.png',
 
-    'cv_url'          => '', // e.g. 'assets/cv.pdf' (empty = opens pages/cv.php)
+    'cv_url'          => '', // e.g. 'assets/cv.pdf' (empty = opens cv.php)
     'typing_lines'    => [
         'Building Modern Websites',
         'Responsive Web Experiences',
@@ -148,10 +148,9 @@ $nav_items = [
 
 /* Contact form settings */
 $contact_settings = [
-    'notify_email'   => 'mrmehedi112024@gmail.com',
-    'from_email'     => '',
-    'inbox_password' => '',
-    'cooldown'       => 60,
+    'notify_email' => 'mrmehedi112024@gmail.com',
+    'from_email'   => '',
+    'cooldown'     => 60,
 ];
 
 /* Portfolio Projects
@@ -168,7 +167,7 @@ $projects = [
             'Student task tracking and attendance reporting dashboard.',
             'Responsive PHP & MySQL backend built for fast mobile and desktop access.',
         ],
-        'image'          => 'assets/img/crims-student.png',
+        'image'          => 'assets/img/projects/crims-student.png',
         'tech'           => ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
         'url'            => 'https://crimsdgpi.infinityfreeapp.com/public_notice/index.php',
         'github'         => '',
@@ -184,7 +183,7 @@ $projects = [
             'Dynamic PHP architecture with printable A4 CV and AJAX contact form.',
             'SEO structured data, responsive breakpoints, and accessible interactions.',
         ],
-        'image'          => 'assets/img/tuhin-dev.png',
+        'image'          => 'assets/img/projects/tuhin-dev.png',
         'tech'           => ['PHP', 'HTML5', 'CSS3', 'JavaScript'],
         'url'            => 'https://md-mahathe-hasan-tuhin.infinityfreeapp.com/',
         'github'         => '',
@@ -200,7 +199,7 @@ $projects = [
             'Mobile-first Bootstrap & CSS3 layout tailored for smooth browsing.',
             'Interactive storefront sections designed for high-conversion UX.',
         ],
-        'image'          => 'assets/img/fashion-zone.png',
+        'image'          => 'assets/img/projects/fashion-zone.png',
         'tech'           => ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
         'url'            => '',
         'github'         => '',
@@ -209,3 +208,45 @@ $projects = [
         'featured_order' => 3,
     ],
 ];
+
+/* Load overrides saved by Admin Panel (data/portfolio.json) */
+$_portfolio_json = dirname(__DIR__) . '/data/portfolio.json';
+if (is_file($_portfolio_json)) {
+    $_saved = json_decode((string) @file_get_contents($_portfolio_json), true);
+    if (is_array($_saved)) {
+        if (!empty($_saved['profile']) && is_array($_saved['profile'])) {
+            $profile = array_merge($profile, $_saved['profile']);
+        }
+        if (!empty($_saved['contact_settings']) && is_array($_saved['contact_settings'])) {
+            $contact_settings = array_merge($contact_settings, $_saved['contact_settings']);
+        }
+        if (isset($_saved['stats']) && is_array($_saved['stats']) && count($_saved['stats']) > 0) {
+            $stats = array_values($_saved['stats']);
+        }
+        if (!empty($_saved['about']) && is_array($_saved['about'])) {
+            $about = array_merge($about, $_saved['about']);
+        }
+        if (isset($_saved['primary_skills']) && is_array($_saved['primary_skills'])) {
+            $primary_skills = array_values($_saved['primary_skills']);
+        }
+        if (isset($_saved['additional_skills']) && is_array($_saved['additional_skills'])) {
+            $additional_skills = array_values($_saved['additional_skills']);
+        }
+        if (isset($_saved['experience']) && is_array($_saved['experience'])) {
+            $experience = array_values($_saved['experience']);
+        }
+        if (isset($_saved['education']) && is_array($_saved['education'])) {
+            $education = array_values($_saved['education']);
+        }
+        if (isset($_saved['certifications']) && is_array($_saved['certifications'])) {
+            $certifications = array_values($_saved['certifications']);
+        }
+        if (isset($_saved['services']) && is_array($_saved['services'])) {
+            $services = array_values($_saved['services']);
+        }
+        if (isset($_saved['projects']) && is_array($_saved['projects'])) {
+            $projects = array_values($_saved['projects']);
+        }
+    }
+}
+unset($_portfolio_json, $_saved);

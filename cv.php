@@ -1,10 +1,11 @@
 <?php
-require_once __DIR__ . '/../functions.php';
+require_once __DIR__ . '/includes/functions.php';
+track_visit('cv');
 
-$page_title = 'CV — ' . ($profile['name'] ?? 'Portfolio') . ' | ' . ($profile['title'] ?? '');
-$page_description = 'Curriculum Vitae of ' . ($profile['name'] ?? '') . ', ' . ($profile['title'] ?? '') . ' from ' . ($profile['location'] ?? '') . '.';
+$page_title = 'CV — ' . ($profile['name'] ?? 'Portfolio') . ' | ' . ($profile['logo'] ?? 'TUHIN.DEV');
+$page_description = 'TUHIN.DEV Resume — Curriculum Vitae of ' . ($profile['name'] ?? '') . ', ' . ($profile['title'] ?? '') . ' from ' . ($profile['location'] ?? '') . '.';
 
-require __DIR__ . '/../partials/head.php';
+require __DIR__ . '/includes/partials/head.php';
 ?>
 <main class="page cv-page">
   <div class="toolbar no-print">

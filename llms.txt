@@ -1,0 +1,28 @@
+# TUHIN.DEV (tuhin.dev) — Md. Mahathe Hasan Tuhin | Frontend Web Developer
+
+> TUHIN.DEV is the official portfolio of Md. Mahathe Hasan Tuhin, a Frontend Web Developer based in Dhaka, Bangladesh, specializing in modern, responsive, accessible websites using HTML5, CSS3, JavaScript, Bootstrap, and PHP.
+
+## Quick Summary
+- **Name:** Md. Mahathe Hasan Tuhin
+- **Brand:** TUHIN.DEV
+- **Role:** Frontend Web Developer
+- **Location:** Dhaka, Bangladesh (Available for Remote, Freelance & Full-Time Frontend Roles)
+- **Education:** Diploma in Engineering in Computer Science and Technology (CST), Dhaka Polytechnic Institute
+- **Experience:** Former Junior Developer Intern at NextSphere Technologies
+- **Certifications:** Web Design and Development for Freelancing (Level 3), Android Mobile Application Development (Level 4)
+
+## Core Skills & Services
+- **Frontend Development:** HTML5, CSS3, JavaScript, Bootstrap, Responsive Web Design, Modern UI Implementation
+- **Services Offered:** Responsive Website Design, Frontend Web Development, Landing Page Development, Website Redesign, Bootstrap Website Development, Modern UI Implementation
+- **Additional Skills:** PHP, MySQL, Android App Development, Java, Kotlin
+
+## Key Pages
+- [Home & Portfolio](https://md-mahathe-hasan-tuhin.infinityfreeapp.com/): Overview, featured projects, skills, services, and contact form.
+- [About Me](https://md-mahathe-hasan-tuhin.infinityfreeapp.com/about.php): Detailed background, internship experience, education, and certifications.
+- [All Projects](https://md-mahathe-hasan-tuhin.infinityfreeapp.com/projects.php): Searchable and filterable archive of web projects including CRMIS Student Portal, Tuhin.dev, and Fashion Zone.
+- [Curriculum Vitae / Resume](https://md-mahathe-hasan-tuhin.infinityfreeapp.com/cv.php): Printable A4 resume.
+
+## Contact & Profiles
+- **Email:** mrmehedi112024@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/md-mahathe-hasan-tuhin/
+- **GitHub:** https://github.com/mahathe-hasan

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../functions.php';
+require_once __DIR__ . '/../includes/functions.php';
 $json = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
 function respond($ok, $msg, $errors = [], $old = [], $code = 200) {
     global $json;
@@ -15,7 +15,7 @@ function respond($ok, $msg, $errors = [], $old = [], $code = 200) {
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Location: ' . app_url('#contact'), true, 303); exit; }
 if (!csrf_valid($_POST['csrf'] ?? null)) respond(false, 'Your session expired. Please reload the page and try again.', [], [], 419);
-if (!empty($_POST['website'])) respond(true, 'Message sent — thank you!');
+if (!empty($_POST['hp_fax_number'])) respond(true, 'Message sent — thank you!');
 [$v, $err] = validate_contact($_POST);
 if ($err) respond(false, 'Please fix the highlighted fields.', $err, $v, 422);
 $cd = (int) $contact_settings['cooldown'];

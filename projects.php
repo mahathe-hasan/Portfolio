@@ -1,10 +1,11 @@
 <?php
-require_once __DIR__ . '/../functions.php';
-require_once __DIR__ . '/../partials/project-card.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/partials/project-card.php';
+track_visit('projects');
 
-$root_dir            = dirname(__DIR__, 2);
-$page_title          = 'Projects — ' . $profile['name'];
-$page_description    = 'Explore all web development projects, live websites, and UI builds by ' . $profile['name'] . '.';
+$root_dir            = __DIR__;
+$page_title          = 'Projects — ' . ($profile['logo'] ?? 'TUHIN.DEV') . ' | ' . $profile['name'];
+$page_description    = 'TUHIN.DEV Projects — Explore all web development projects, live websites, and UI builds by ' . $profile['name'] . '.';
 $active_page         = 'projects';
 $show_scroll_progress = true;
 
@@ -26,8 +27,8 @@ foreach ($all_projects as $p) {
 }
 sort($tech_list);
 
-require __DIR__ . '/../partials/head.php';
-require __DIR__ . '/../partials/navbar.php';
+require __DIR__ . '/includes/partials/head.php';
+require __DIR__ . '/includes/partials/navbar.php';
 ?>
 
 <main id="main">
@@ -89,7 +90,7 @@ require __DIR__ . '/../partials/navbar.php';
         </div>
         <div class="cta-banner-actions">
           <a class="btn btn-hero btn-xl" href="<?= e(app_url('#contact')) ?>">Get in Touch <span class="btn-circle"><?= icon('arrow') ?></span></a>
-          <a class="btn btn-glass btn-xl" href="<?= e(app_url('app/pages/about.php')) ?>">About Me</a>
+          <a class="btn btn-glass btn-xl" href="<?= e(app_url('about.php')) ?>">About Me</a>
         </div>
       </div>
     </div>
@@ -97,6 +98,6 @@ require __DIR__ . '/../partials/navbar.php';
 </main>
 
 <?php
-require __DIR__ . '/../partials/project-modal.php';
-require __DIR__ . '/../partials/footer.php';
+require __DIR__ . '/includes/partials/project-modal.php';
+require __DIR__ . '/includes/partials/footer.php';
 ?>

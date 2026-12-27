@@ -2,8 +2,8 @@
 $cur_page = $active_page ?? 'home';
 $nav_href = function ($id) use ($cur_page) {
     if ($cur_page !== 'home') {
-        if ($id === 'about') return app_url('app/pages/about.php');
-        if ($id === 'projects') return app_url('app/pages/projects.php');
+        if ($id === 'about') return app_url('about.php');
+        if ($id === 'projects') return app_url('projects.php');
     }
     return app_url('#' . $id);
 };

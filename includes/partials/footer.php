@@ -36,8 +36,8 @@
         <ul class="footer-pages">
           <?php foreach ($nav_items as $id => $l):
             $fhref = ($id === 'about')
-                ? app_url('app/pages/about.php')
-                : (($id === 'projects') ? app_url('app/pages/projects.php') : app_url('#' . $id));
+                ? app_url('about.php')
+                : (($id === 'projects') ? app_url('projects.php') : app_url('#' . $id));
           ?>
             <li><a href="<?= e($fhref) ?>"><?= e($l) ?></a></li>
           <?php endforeach; ?>

@@ -1,0 +1,3 @@
+# Keep private admin & visitor analytics data local (never push to public Git)
+data/admin.json
+data/analytics.json
