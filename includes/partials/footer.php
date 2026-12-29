@@ -59,6 +59,6 @@
 <script>
   window.PORTFOLIO = <?= json_encode(['github' => $profile['github_username'], 'typing' => $profile['typing_lines']], JSON_HEX_TAG) ?>;
 </script>
-<script src="<?= e(app_url('assets/js/main.js')) ?>?v=13" defer></script>
+<script src="<?= e(app_url('assets/js/main.js')) ?>?v=29" defer></script>
 </body>
 </html>

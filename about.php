@@ -88,91 +88,127 @@ require __DIR__ . '/includes/partials/navbar.php';
     </div>
   </section>
 
-  <!-- ================= EXPERIENCE & EDUCATION ================= -->
-  <section class="section section-tight section-ambient">
+  <!-- ================= EXPERIENCE SECTION ================= -->
+  <section id="experience" class="section section-tight section-ambient">
     <div class="section-glow glow-left" aria-hidden="true"></div>
     <div class="container">
       <div class="section-heading reveal">
-        <p class="eyebrow">Background</p>
-        <h2>Experience, Education &amp; <em class="serif-italic text-gradient">Training</em></h2>
+        <p class="eyebrow"><span class="muted">(01)</span> Experience</p>
+        <h2>Where I've <em class="serif-italic text-gradient">worked</em></h2>
+      </div>
+
+      <ol class="timeline">
+        <?php foreach ($experience as $x): ?>
+          <li class="reveal">
+            <span class="dot"></span>
+            <div class="card glass gradient-border">
+              <h3><?= e($x['role']) ?></h3>
+              <p class="company"><?= e($x['company']) ?></p>
+              <?php if ($x['period'] || $x['location']): ?>
+                <p class="mono tiny muted mt"><?= e(trim($x['period'] . ' · ' . $x['location'], ' ·')) ?></p>
+              <?php endif; ?>
+              <?php if (!empty($x['description'])): ?>
+                <p class="muted mt"><?= e($x['description']) ?></p>
+              <?php endif; ?>
+              <?php if (!empty($x['highlights'])): ?>
+                <ul class="checks">
+                  <?php foreach ($x['highlights'] as $hl): ?>
+                    <li><?= icon('check', 'icon xs') ?> <?= e($hl) ?></li>
+                  <?php endforeach; ?>
+                </ul>
+              <?php endif; ?>
+            </div>
+          </li>
+        <?php endforeach; ?>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION SECTION ================= -->
+  <section id="education" class="section section-tight">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="muted">(02)</span> Education</p>
+        <h2>Academic <em class="serif-italic text-gradient">Background</em></h2>
       </div>
 
       <div class="grid2">
-        <div class="stack">
-          <p class="eyebrow muted">Experience</p>
-          <ol class="timeline">
-            <?php foreach ($experience as $x): ?>
-              <li class="reveal">
-                <span class="dot"></span>
-                <div class="card glass gradient-border">
-                  <h3><?= e($x['role']) ?></h3>
-                  <p class="company"><?= e($x['company']) ?></p>
-                  <?php if ($x['period'] || $x['location']): ?>
-                    <p class="mono tiny muted mt"><?= e(trim($x['period'] . ' · ' . $x['location'], ' ·')) ?></p>
-                  <?php endif; ?>
-                  <?php if (!empty($x['description'])): ?>
-                    <p class="muted small mt"><?= e($x['description']) ?></p>
-                  <?php endif; ?>
-                  <?php if (!empty($x['highlights'])): ?>
-                    <ul class="checks small">
-                      <?php foreach ($x['highlights'] as $hl): ?>
-                        <li><?= icon('check', 'icon xs') ?> <?= e($hl) ?></li>
-                      <?php endforeach; ?>
-                    </ul>
-                  <?php endif; ?>
-                </div>
-              </li>
-            <?php endforeach; ?>
-          </ol>
-
-          <p class="eyebrow muted mt">Education</p>
-          <?php foreach ($education as $ed): ?>
-            <div class="card glass gradient-border row reveal">
-              <span class="tile"><?= icon('cap') ?></span>
-              <div>
-                <h3><?= e($ed['title']) ?></h3>
-                <p class="primary"><?= e($ed['detail']) ?></p>
-                <?php if ($ed['institution']): ?>
-                  <p class="muted small"><?= e($ed['institution']) ?></p>
-                <?php endif; ?>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </div>
-
-        <div class="stack">
-          <p class="eyebrow muted">Certifications</p>
-          <?php foreach ($certifications as $c): ?>
-            <div class="cert reveal">
-              <div class="between">
-                <span class="eyebrow">Certificate</span>
-                <?= icon('award', 'icon big') ?>
-              </div>
-              <h3><?= e($c['title']) ?></h3>
-              <div class="between">
-                <span class="chip glass mono tiny"><?= e($c['level']) ?></span>
-                <span class="status"><?= icon('check', 'icon xs') ?> <?= e($c['status']) ?></span>
-              </div>
-            </div>
-          <?php endforeach; ?>
-
-          <div class="card glass gradient-border reveal mt">
-            <p class="eyebrow">Core Toolkit</p>
-            <div class="chips">
-              <?php foreach ($primary_skills as $s): ?>
-                <span class="chip glass">
-                  <?php if ($s['icon']): ?><img src="<?= e($s['icon']) ?>" alt="" width="18" height="18"><?php endif; ?>
-                  <?= e($s['name']) ?>
-                </span>
-              <?php endforeach; ?>
-              <?php foreach ($additional_skills as $s): ?>
-                <span class="chip glass">
-                  <?php if ($s['icon']): ?><img src="<?= e($s['icon']) ?>" alt="" width="18" height="18"><?php endif; ?>
-                  <?= e($s['name']) ?>
-                </span>
-              <?php endforeach; ?>
+        <?php foreach ($education as $ed): ?>
+          <div class="card glass gradient-border row reveal">
+            <span class="tile"><?= icon('cap') ?></span>
+            <div>
+              <h3><?= e($ed['title']) ?></h3>
+              <p class="primary"><?= e($ed['detail']) ?></p>
+              <?php if ($ed['institution']): ?>
+                <p class="muted small"><?= e($ed['institution']) ?></p>
+              <?php endif; ?>
             </div>
           </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATIONS & TRAINING SECTION ================= -->
+  <section id="certifications" class="section section-tight section-ambient">
+    <div class="section-glow glow-right" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="muted">(03)</span> Training</p>
+        <h2>Certifications &amp; <em class="serif-italic text-gradient">Training</em></h2>
+      </div>
+
+      <div class="grid2">
+        <?php foreach ($certifications as $c): ?>
+          <div class="cert reveal">
+            <div class="between">
+              <span class="eyebrow">Certificate</span>
+              <?= icon('award', 'icon big') ?>
+            </div>
+            <h3><?= e($c['title']) ?></h3>
+            <div class="between">
+              <span class="chip glass mono tiny"><?= e($c['level']) ?></span>
+              <span class="status"><?= icon('check', 'icon xs') ?> <?= e($c['status']) ?></span>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DETAILED SKILLS SECTION ================= -->
+  <section id="skills" class="section section-tight">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="muted">(04)</span> Skills</p>
+        <h2>Tools I <em class="serif-italic text-gradient">work with</em></h2>
+        <p class="section-intro">My core frontend toolkit, plus the mobile development skills I trained in.</p>
+      </div>
+
+      <div class="grid3">
+        <?php foreach ($primary_skills as $s): ?>
+          <div class="card glass gradient-border reveal">
+            <span class="skill-icon">
+              <?php if (!empty($s['icon'])): ?>
+                <img src="<?= e($s['icon']) ?>" alt="" width="34" height="34">
+              <?php else: ?>
+                <?= icon($s['name'] === 'Frontend Development' ? 'code' : 'devices') ?>
+              <?php endif; ?>
+            </span>
+            <h3><?= e($s['name']) ?></h3>
+            <p class="muted small"><?= e($s['note']) ?></p>
+          </div>
+        <?php endforeach; ?>
+      </div>
+
+      <div class="additional reveal">
+        <p class="eyebrow muted">Additional skills</p>
+        <div class="chips">
+          <?php foreach ($additional_skills as $s): ?>
+            <span class="chip glass">
+              <?php if (!empty($s['icon'])): ?><img src="<?= e($s['icon']) ?>" alt="" width="20" height="20"> <?php endif; ?><?= e($s['name']) ?>
+            </span>
+          <?php endforeach; ?>
         </div>
       </div>
 

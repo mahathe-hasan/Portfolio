@@ -160,35 +160,110 @@ require __DIR__ . '/includes/partials/navbar.php';
     </div>
   </section>
 
-  <!-- ================= SKILLS SECTION ================= -->
+  <!-- ================= SKILLS SECTION (TECH ORBIT SHOWCASE) ================= -->
   <section id="skills" class="section">
     <div class="container">
-      <?php heading('02', 'Skills', 'Tools I <em class="serif-italic text-gradient">work with</em>', 'My core frontend toolkit, plus the mobile development skills I trained in.'); ?>
+      <?php heading('02', 'Skills', 'My Tech <em class="serif-italic text-gradient">Ecosystem</em>', 'Modern web technologies I use to craft fast, pixel-perfect, and scalable digital experiences.'); ?>
 
-      <div class="grid3">
-        <?php foreach ($primary_skills as $s): ?>
-          <div class="card glass gradient-border reveal">
-            <span class="skill-icon">
-              <?php if ($s['icon']): ?>
-                <img src="<?= e($s['icon']) ?>" alt="" width="34" height="34">
-              <?php else: ?>
-                <?= icon($s['name'] === 'Frontend Development' ? 'code' : 'devices') ?>
-              <?php endif; ?>
-            </span>
-            <h3><?= e($s['name']) ?></h3>
-            <p class="muted small"><?= e($s['note']) ?></p>
-          </div>
-        <?php endforeach; ?>
-      </div>
-
-      <div class="additional reveal">
-        <p class="eyebrow muted">Additional skills</p>
-        <div class="chips">
-          <?php foreach ($additional_skills as $s): ?>
-            <span class="chip glass">
-              <?php if (!empty($s['icon'])): ?><img src="<?= e($s['icon']) ?>" alt="" width="20" height="20"> <?php endif; ?><?= e($s['name']) ?>
-            </span>
+      <?php
+      $orbit_items = [
+          ['HTML5',      devicon('html5'),      'Semantic, accessible markup'],
+          ['CSS3',       devicon('css3'),       'Flexbox, Grid, responsive layouts & motion'],
+          ['JavaScript', devicon('javascript'), 'DOM, interactivity & modern ES6+'],
+          ['Bootstrap',  devicon('bootstrap'),  'Rapid, consistent responsive UI'],
+          ['PHP',        devicon('php'),        'Dynamic backend & server-side apps'],
+          ['MySQL',      devicon('mysql'),      'Relational database design & queries'],
+          ['Android',    devicon('android'),    'Native Android UI & mobile apps'],
+          ['Java',       devicon('java'),       'Object-oriented programming'],
+          ['Kotlin',     devicon('kotlin'),     'Modern Android development'],
+          ['Git',        devicon('git'),        'Version control & collaboration'],
+          ['VS Code',    devicon('vscode'),     'Daily code editor & workflow'],
+      ];
+      ?>
+      <div class="tech-orbit reveal" aria-label="Technical skills constellation">
+        <div class="orbit-icons" id="orbit-icons">
+          <?php foreach ($orbit_items as $idx => $oi): ?>
+            <button type="button" class="orbit-bubble" data-tech-name="<?= e($oi[0]) ?>" data-tech-note="<?= e($oi[2]) ?>" aria-label="<?= e($oi[0]) ?>" title="<?= e($oi[0]) ?>">
+              <img src="<?= e($oi[1]) ?>" alt="<?= e($oi[0]) ?>" width="34" height="34" loading="lazy">
+            </button>
+            <?php if ($idx === 3 || $idx === 6): ?><span class="orbit-break-sm" aria-hidden="true"></span><?php endif; ?>
+            <?php if ($idx === 5): ?><span class="orbit-break-lg" aria-hidden="true"></span><?php endif; ?>
           <?php endforeach; ?>
+        </div>
+
+        <div class="orbit-active-pill glass" id="orbit-active-pill" aria-live="polite" hidden>
+          <strong class="text-gradient" id="orbit-active-name"></strong>
+          <span class="muted small" id="orbit-active-note"></span>
+        </div>
+
+        <div class="orbit-stage" aria-hidden="true">
+          <!-- Curved Energy Beams with Animated Flow -->
+          <svg class="orbit-beams" viewBox="0 0 600 170" fill="none" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.08"/>
+                <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.95"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#beamGrad)" stroke-width="1.2">
+              <path d="M135 0 C175 75, 255 110, 294 168"/>
+              <path d="M200 0 C225 70, 270 112, 297 168"/>
+              <path d="M265 0 C275 65, 290 115, 299 168"/>
+              <path d="M335 0 C325 65, 310 115, 301 168"/>
+              <path d="M400 0 C375 70, 330 112, 303 168"/>
+              <path d="M465 0 C425 75, 345 110, 306 168"/>
+            </g>
+            <g class="beam-pulses" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round">
+              <path d="M135 0 C175 75, 255 110, 294 168"/>
+              <path d="M265 0 C275 65, 290 115, 299 168"/>
+              <path d="M400 0 C375 70, 330 112, 303 168"/>
+              <path d="M465 0 C425 75, 345 110, 306 168"/>
+            </g>
+          </svg>
+
+          <!-- Scroll-Driven Orbit Rings, Upright Tinted Logos & Glowing T Core -->
+          <div class="orbit-core-wrap" id="orbit-drag-stage">
+            <svg class="orbit-rings-svg" viewBox="0 0 760 220" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45"/>
+                  <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.38"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="380" cy="110" rx="350" ry="88" stroke="url(#ringGrad)" stroke-width="1.25" vector-effect="non-scaling-stroke" opacity="0.65"/>
+              <ellipse cx="380" cy="110" rx="270" ry="68" stroke="url(#ringGrad)" stroke-width="1.35" vector-effect="non-scaling-stroke" opacity="0.82"/>
+              <ellipse cx="380" cy="110" rx="190" ry="48" stroke="url(#ringGrad)" stroke-width="1.45" vector-effect="non-scaling-stroke" opacity="0.95"/>
+            </svg>
+
+            <div class="orbit-satellites" id="orbit-satellites">
+              <span class="orbit-glyph" data-ring="0" data-angle="0.3"><img src="<?= e(devicon('javascript')) ?>" alt="" width="24" height="24"></span>
+              <span class="orbit-glyph" data-ring="0" data-angle="2.4"><img src="<?= e(devicon('html5')) ?>" alt="" width="24" height="24"></span>
+              <span class="orbit-glyph" data-ring="0" data-angle="4.5"><img src="<?= e(devicon('php')) ?>" alt="" width="24" height="24"></span>
+              <span class="orbit-glyph" data-ring="1" data-angle="1.2"><img src="<?= e(devicon('css3')) ?>" alt="" width="22" height="22"></span>
+              <span class="orbit-glyph" data-ring="1" data-angle="3.3"><img src="<?= e(devicon('bootstrap')) ?>" alt="" width="22" height="22"></span>
+              <span class="orbit-glyph" data-ring="1" data-angle="5.4"><img src="<?= e(devicon('git')) ?>" alt="" width="22" height="22"></span>
+              <span class="orbit-glyph" data-ring="2" data-angle="0.8"><img src="<?= e(devicon('mysql')) ?>" alt="" width="20" height="20"></span>
+              <span class="orbit-glyph" data-ring="2" data-angle="3.9"><img src="<?= e(devicon('kotlin')) ?>" alt="" width="20" height="20"></span>
+            </div>
+
+            <div class="orbit-orb">
+              <span class="orbit-orb-halo"></span>
+              <svg class="orbit-t-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="tLogoGrad" x1="12" y1="12" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="55%" stop-color="#bae6fd"/>
+                    <stop offset="100%" stop-color="#2dd4bf"/>
+                  </linearGradient>
+                </defs>
+                <path d="M16 20H64L59 29H45V62L35 66V29H21L16 20Z" fill="url(#tLogoGrad)"/>
+                <path d="M16 20H64L59 29H45V62L35 66V29H21L16 20Z" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"/>
+                <circle cx="56" cy="56" r="4" fill="#2dd4bf"/>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
     </div>

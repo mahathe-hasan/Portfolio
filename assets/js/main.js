@@ -378,4 +378,88 @@
       if (e.key === 'Escape' && !pmodal.hidden) closeModal();
     });
   }
+
+  // Tech Orbit interactive logo click -> show name & note below; click outside hides it
+  var orbitWrap = $('#orbit-icons'), orbitPill = $('#orbit-active-pill');
+  var orbitName = $('#orbit-active-name'), orbitNote = $('#orbit-active-note');
+  if (orbitWrap && orbitPill && orbitName && orbitNote) {
+    function clearOrbit() {
+      $$('.orbit-bubble', orbitWrap).forEach(function (b) { b.classList.remove('active'); });
+      orbitPill.hidden = true;
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.orbit-bubble');
+      if (btn && orbitWrap.contains(btn)) {
+        if (btn.classList.contains('active') && !orbitPill.hidden) {
+          clearOrbit();
+          return;
+        }
+        $$('.orbit-bubble', orbitWrap).forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        orbitName.textContent = btn.getAttribute('data-tech-name') || '';
+        orbitNote.textContent = btn.getAttribute('data-tech-note') || '';
+        orbitPill.hidden = false;
+        orbitPill.classList.remove('pop');
+        void orbitPill.offsetWidth;
+        orbitPill.classList.add('pop');
+        setTimeout(function () { orbitPill.classList.remove('pop'); }, 220);
+      } else if (!e.target.closest('#orbit-active-pill')) {
+        clearOrbit();
+      }
+    });
+  }
+
+  // Scroll-Driven Orbit Rotation (rotates smoothly when scrolling page up/down on PC & Phone)
+  var dragStage = $('#orbit-drag-stage'), satWrap = $('#orbit-satellites');
+  if (dragStage && satWrap) {
+    var glyphs = $$('.orbit-glyph', satWrap);
+    var ringRadii = [
+      { rx: 350 / 760, ry: 88 / 220, dir: 1 },
+      { rx: 270 / 760, ry: 68 / 220, dir: -1.15 },
+      { rx: 190 / 760, ry: 48 / 220, dir: 1.3 }
+    ];
+    var currentAngle = 0, targetAngle = 0, rafId = null;
+
+    function layoutOrbit() {
+      var w = dragStage.clientWidth, h = dragStage.clientHeight;
+      var cx = w / 2, cy = h / 2;
+      glyphs.forEach(function (el) {
+        var rIdx = parseInt(el.getAttribute('data-ring') || '0', 10);
+        var base = parseFloat(el.getAttribute('data-angle') || '0');
+        var r = ringRadii[rIdx] || ringRadii[0];
+        var a = base + currentAngle * r.dir;
+        var x = cx + Math.cos(a) * (w * r.rx);
+        var y = cy + Math.sin(a) * (h * r.ry);
+        var depth = (Math.sin(a) + 1) / 2;
+        var scale = 0.78 + depth * 0.34;
+        el.style.transform = 'translate3d(' + (x - 16).toFixed(1) + 'px,' + (y - 16).toFixed(1) + 'px,0) scale(' + scale.toFixed(2) + ')';
+        el.style.opacity = (0.35 + depth * 0.65).toFixed(2);
+        el.style.zIndex = depth > 0.5 ? '5' : '2';
+      });
+    }
+
+    function animateScrollOrbit() {
+      var diff = targetAngle - currentAngle;
+      if (Math.abs(diff) < 0.0008) {
+        currentAngle = targetAngle;
+        layoutOrbit();
+        rafId = null;
+        return;
+      }
+      currentAngle += diff * 0.08;
+      layoutOrbit();
+      rafId = requestAnimationFrame(animateScrollOrbit);
+    }
+
+    function onScrollOrbit() {
+      targetAngle = window.scrollY * 0.0014;
+      if (!rafId) rafId = requestAnimationFrame(animateScrollOrbit);
+    }
+
+    addEventListener('scroll', onScrollOrbit, { passive: true });
+    addEventListener('resize', layoutOrbit);
+    currentAngle = targetAngle = window.scrollY * 0.0014;
+    layoutOrbit();
+  }
 })();

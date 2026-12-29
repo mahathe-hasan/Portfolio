@@ -803,7 +803,8 @@ body.cursor-hover .cursor-dot { background: var(--primary); }
 }
 
 .section { position: relative; padding: 3.5rem 0; }
-.section-ambient { overflow: clip; }
+.section-ambient { overflow: visible; }
+#skills { padding-bottom: 2rem; }
 .section-glow {
   position: absolute;
   width: 34rem;
@@ -886,6 +887,205 @@ body.cursor-hover .cursor-dot { background: var(--primary); }
 }
 .chip:hover { transform: translateY(-2px); border-color: var(--electric); }
 .chip img { width: 1.25rem; height: 1.25rem; }
+
+/* Skills Tech Orbit Constellation */
+.tech-orbit {
+  position: relative;
+  margin-top: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: visible;
+}
+.orbit-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.orbit-break-sm { flex-basis: 100%; height: 0; }
+.orbit-break-lg { display: none; }
+.orbit-bubble {
+  display: grid;
+  place-items: center;
+  width: 3.85rem;
+  height: 3.85rem;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--secondary) 88%, var(--bg));
+  border: 1.5px solid var(--glass-b);
+  box-shadow: 0 12px 28px -12px oklch(0 0 0 / 78%);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.orbit-bubble img { width: 2rem; height: 2rem; pointer-events: none; }
+@media (min-width: 640px) {
+  .orbit-icons { gap: 0.9rem; }
+  .orbit-break-sm { display: none; }
+  .orbit-break-lg { display: block; flex-basis: 100%; height: 0; }
+  .orbit-bubble { width: 4.25rem; height: 4.25rem; }
+  .orbit-bubble img { width: 2.2rem; height: 2.2rem; }
+}
+.orbit-bubble:hover,
+.orbit-bubble.active {
+  transform: translateY(-4px) scale(1.08);
+  border-color: var(--electric);
+  background: color-mix(in oklab, var(--primary) 18%, var(--secondary));
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--electric) 16%, transparent), 0 16px 32px -10px color-mix(in oklab, var(--electric) 55%, transparent);
+}
+
+.orbit-active-pill {
+  position: relative;
+  z-index: 3;
+  margin-top: 1.25rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.65rem;
+  max-width: min(32rem, calc(100% - 1rem));
+  transition: transform 0.2s ease;
+}
+.orbit-active-pill strong {
+  font: 700 0.98rem var(--fd);
+  letter-spacing: -0.01em;
+}
+.orbit-active-pill[hidden] { display: none; }
+.orbit-active-pill.pop { transform: scale(1.04); }
+
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -0.25rem;
+}
+.orbit-beams {
+  width: min(34rem, 96%);
+  height: auto;
+  display: block;
+}
+.beam-pulses path {
+  stroke-dasharray: 26 220;
+  stroke-dashoffset: 246;
+  animation: beamFlow 3.4s linear infinite;
+  filter: drop-shadow(0 0 6px var(--electric));
+}
+.beam-pulses path:nth-child(2) { animation-delay: -0.9s; }
+.beam-pulses path:nth-child(3) { animation-delay: -1.8s; }
+.beam-pulses path:nth-child(4) { animation-delay: -2.6s; }
+@keyframes beamFlow {
+  to { stroke-dashoffset: 0; }
+}
+
+.orbit-core-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 46rem;
+  aspect-ratio: 760 / 310;
+  min-height: 11.5rem;
+  display: grid;
+  place-items: center;
+  margin-top: -1.4rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (min-width: 640px) {
+  .orbit-core-wrap {
+    aspect-ratio: 760 / 230;
+    margin-top: -1.6rem;
+  }
+}
+@media (max-width: 639px) {
+  .orbit-glyph[data-ring="2"] { display: none; }
+}
+.orbit-rings-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px color-mix(in oklab, var(--primary) 35%, transparent));
+}
+.orbit-satellites {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.orbit-glyph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  will-change: transform, opacity;
+}
+.orbit-glyph img {
+  width: 1.35rem;
+  height: 1.35rem;
+  filter: grayscale(1) sepia(1) hue-rotate(168deg) saturate(2.6) brightness(0.95);
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+@media (min-width: 640px) {
+  .orbit-glyph img { width: 1.65rem; height: 1.65rem; }
+}
+.orbit-hint {
+  margin-top: 0.35rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.orbit-orb {
+  position: relative;
+  z-index: 4;
+  width: clamp(4.75rem, 15vw, 7.25rem);
+  height: clamp(4.75rem, 15vw, 7.25rem);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in oklab, var(--electric) 52%, var(--primary)), color-mix(in oklab, var(--primary) 78%, oklch(0.1 0.03 260)) 68%, oklch(0.14 0.04 255));
+  border: 1.5px solid color-mix(in oklab, var(--electric) 65%, transparent);
+  box-shadow:
+    0 0 55px 8px color-mix(in oklab, var(--primary) 55%, transparent),
+    0 0 115px 24px color-mix(in oklab, var(--electric) 28%, transparent),
+    0 2px 12px 0 oklch(1 0 0 / 32%) inset;
+  animation: orbPulse 4.2s ease-in-out infinite;
+}
+.orbit-orb-halo {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: var(--electric);
+  border-right-color: color-mix(in oklab, var(--primary) 65%, transparent);
+}
+.orbit-t-svg {
+  width: 62%;
+  height: 62%;
+  filter: drop-shadow(0 6px 18px color-mix(in oklab, var(--electric) 55%, transparent));
+}
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
 
 .timeline { position: relative; padding-left: 2rem; }
 .timeline::before {
@@ -1684,10 +1884,11 @@ body.cursor-hover .cursor-dot { background: var(--primary); }
   #typewriter { font-size: clamp(1.1rem, 1.45vw, 1.32rem); white-space: normal; }
 }
 
-@media (min-width: 1201px) {
+@media (min-width: 1201px) and (max-width: 1400px) {
   .container { max-width: 78rem; padding: 0 2rem; }
   .hero-massive {
-    transform: translateX(-2.85rem);
+    font-size: clamp(3.9rem, 4.8vw, 4.9rem);
+    transform: translateX(0);
   }
 }
 
