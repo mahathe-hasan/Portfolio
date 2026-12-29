@@ -136,14 +136,12 @@ $services = [
 ];
 
 $nav_items = [
-    'home'       => 'Home',
-    'about'      => 'About',
-    'skills'     => 'Skills',
-    'experience' => 'Experience',
-    'projects'   => 'Projects',
-    'education'  => 'Education',
-    'services'   => 'Services',
-    'contact'    => 'Contact',
+    'home'     => 'Home',
+    'about'    => 'About',
+    'skills'   => 'Skills',
+    'projects' => 'Projects',
+    'services' => 'Services',
+    'contact'  => 'Contact',
 ];
 
 /* Contact form settings */

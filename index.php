@@ -194,48 +194,13 @@ require __DIR__ . '/includes/partials/navbar.php';
     </div>
   </section>
 
-  <!-- ================= EXPERIENCE SECTION ================= -->
-  <section id="experience" class="section">
-    <div class="container">
-      <?php
-      $exp_heading = "Where I've <em class=\"serif-italic text-gradient\">worked</em>";
-      heading('03', 'Experience', $exp_heading);
-      ?>
-
-      <ol class="timeline">
-        <?php foreach ($experience as $x): ?>
-          <li class="reveal">
-            <span class="dot"></span>
-            <div class="card glass gradient-border">
-              <h3><?= e($x['role']) ?></h3>
-              <p class="company"><?= e($x['company']) ?></p>
-              <?php if ($x['period'] || $x['location']): ?>
-                <p class="mono tiny muted mt"><?= e(trim($x['period'] . ' · ' . $x['location'], ' ·')) ?></p>
-              <?php endif; ?>
-              <?php if (!empty($x['description'])): ?>
-                <p class="muted mt"><?= e($x['description']) ?></p>
-              <?php endif; ?>
-              <?php if (!empty($x['highlights'])): ?>
-                <ul class="checks">
-                  <?php foreach ($x['highlights'] as $hl): ?>
-                    <li><?= icon('check', 'icon xs') ?> <?= e($hl) ?></li>
-                  <?php endforeach; ?>
-                </ul>
-              <?php endif; ?>
-            </div>
-          </li>
-        <?php endforeach; ?>
-      </ol>
-    </div>
-  </section>
-
   <!-- ================= PROJECTS SECTION (TOP 3 FEATURED) ================= -->
   <section id="projects" class="section section-ambient">
     <div class="section-glow glow-right" aria-hidden="true"></div>
     <div class="container">
       <?php
       $proj_heading = "Things I've <em class=\"serif-italic text-gradient\">built</em>";
-      heading('04', 'Projects', $proj_heading, 'Selected featured projects. Explore the full archive to search and filter by technology.');
+      heading('03', 'Projects', $proj_heading, 'Selected featured projects. Explore the full archive to search and filter by technology.');
 
       $all_projects      = array_values($projects ?? []);
       $featured_projects = sorted_featured_projects($all_projects, 3);
@@ -257,50 +222,10 @@ require __DIR__ . '/includes/partials/navbar.php';
     </div>
   </section>
 
-  <!-- ================= EDUCATION SECTION ================= -->
-  <section id="education" class="section">
-    <div class="container">
-      <?php heading('05', 'Education', 'Education &amp; <em class="serif-italic text-gradient">Certifications</em>'); ?>
-
-      <div class="grid2">
-        <div class="stack">
-          <?php foreach ($education as $ed): ?>
-            <div class="card glass gradient-border row reveal">
-              <span class="tile"><?= icon('cap') ?></span>
-              <div>
-                <h3><?= e($ed['title']) ?></h3>
-                <p class="primary"><?= e($ed['detail']) ?></p>
-                <?php if ($ed['institution']): ?>
-                  <p class="muted small"><?= e($ed['institution']) ?></p>
-                <?php endif; ?>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </div>
-
-        <div class="stack">
-          <?php foreach ($certifications as $c): ?>
-            <div class="cert reveal">
-              <div class="between">
-                <span class="eyebrow">Certificate</span>
-                <?= icon('award', 'icon big') ?>
-              </div>
-              <h3><?= e($c['title']) ?></h3>
-              <div class="between">
-                <span class="chip glass mono tiny"><?= e($c['level']) ?></span>
-                <span class="status"><?= icon('check', 'icon xs') ?> <?= e($c['status']) ?></span>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= SERVICES SECTION (AUREM EDITORIAL NUMBERED LIST) ================= -->
   <section id="services" class="section">
     <div class="container">
-      <?php heading('06', 'Services', 'Everything your website needs to <em class="serif-italic text-gradient">stand out</em>.', 'Services I offer based on my frontend skills.'); ?>
+      <?php heading('04', 'Services', 'Everything your website needs to <em class="serif-italic text-gradient">stand out</em>.', 'Services I offer based on my frontend skills.'); ?>
 
       <div class="editorial-services">
         <?php
@@ -326,7 +251,7 @@ require __DIR__ . '/includes/partials/navbar.php';
       <?php
       $contact_heading = "Let's Build Something <em class=\"serif-italic text-gradient\">Great Together</em>";
       $contact_intro   = "Have a project idea or an opportunity? Feel free to contact me. I'd love to hear from you.";
-      heading('07', 'Contact', $contact_heading, $contact_intro);
+      heading('05', 'Contact', $contact_heading, $contact_intro);
       ?>
 
       <div class="contact-grid">

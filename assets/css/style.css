@@ -35,14 +35,14 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
   font: 16px/1.68 var(--fs);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 body::before {
   content: "";
@@ -1403,31 +1403,43 @@ body.cursor-hover .cursor-dot { background: var(--primary); }
 }
 .back-link:hover { color: var(--electric); transform: translateX(-3px); }
 .subpage-title {
-  font-size: clamp(2.35rem, 6vw, 4.1rem);
+  font-size: clamp(1.65rem, 6.2vw, 3.85rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.14;
   margin-top: 0.35rem;
   max-width: 48rem;
+  overflow-wrap: break-word;
 }
 .subpage-intro {
-  margin-top: 1.15rem;
+  margin-top: 1rem;
   max-width: 42rem;
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  line-height: 1.72;
   color: var(--muted);
 }
 .subpage-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 1.5rem;
+  margin-top: 1.35rem;
 }
 .section-tight { padding: 2.5rem 0 5.5rem; }
 
 .about-hero-grid {
   display: grid;
-  gap: 2.5rem;
+  gap: 2.25rem;
   align-items: center;
+}
+.about-hero-grid > *,
+.about-grid > *,
+.grid2 > *,
+.grid3 > *,
+.contact-grid > *,
+.stack > * { min-width: 0; }
+@media (max-width: 480px) {
+  .subpage-hero { padding: 6.25rem 0 2.5rem; }
+  .subpage-hero .btn-row { gap: 0.65rem; margin-top: 1.5rem; }
+  .about-portrait-card { max-width: 100%; }
 }
 @media (min-width: 960px) {
   .about-hero-grid { grid-template-columns: 1.25fr 0.75fr; gap: 3.5rem; }
